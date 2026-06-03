@@ -1,0 +1,255 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:#050816;
+    overflow-x:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    position:relative;
+}
+
+.bg-blur{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:.8;
+}
+
+.blur1{
+    width:220px;
+    height:220px;
+    background:#00ffe1;
+    top:-40px;
+    left:-60px;
+}
+
+.blur2{
+    width:250px;
+    height:250px;
+    background:#ff00c8;
+    bottom:-70px;
+    right:-70px;
+}
+
+.blur3{
+    width:180px;
+    height:180px;
+    background:#ffae00;
+    top:45%;
+    left:40%;
+}
+
+.main-container{
+    width:100%;
+    max-width:430px;
+    position:relative;
+    z-index:10;
+}
+
+.logo-section{
+    text-align:center;
+    margin-bottom:28px;
+}
+
+.logo-circle{
+    width:95px;
+    height:95px;
+    margin:auto;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(25px);
+    box-shadow:0 0 40px rgba(0,255,225,0.35);
+    animation:float 3s ease-in-out infinite;
+}
+
+.logo-circle i{
+    font-size:42px;
+    color:#00ffe1;
+}
+
+.logo-section h1{
+    color:#fff;
+    margin-top:18px;
+    font-size:34px;
+    font-weight:700;
+}
+
+.logo-section p{
+    color:#9fa9c6;
+    margin-top:8px;
+    font-size:14px;
+}
+
+.form-box{
+    width:100%;
+    padding:28px 22px;
+    border-radius:35px;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(30px);
+    box-shadow:0 0 50px rgba(0,255,225,0.12);
+}
+
+.tab-buttons{
+    width:100%;
+    display:flex;
+    gap:10px;
+    margin-bottom:25px;
+}
+
+.tab-btn{
+    flex:1;
+    height:55px;
+    border:none;
+    border-radius:18px;
+    background:rgba(255,255,255,0.05);
+    color:#fff;
+    font-size:16px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.tab-btn.active{
+    background:linear-gradient(135deg,#00ffe1,#00a2ff);
+    color:#05111f;
+    box-shadow:0 0 25px rgba(0,255,225,0.45);
+}
+
+.form{
+    display:none;
+    animation:fade .4s ease;
+}
+
+.active-form{
+    display:block;
+}
+
+.input-box{
+    width:100%;
+    height:58px;
+    margin-bottom:18px;
+    border-radius:18px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.07);
+    display:flex;
+    align-items:center;
+    padding:0 18px;
+    transition:.3s;
+}
+
+.input-box:focus-within{
+    border-color:#00ffe1;
+    box-shadow:0 0 20px rgba(0,255,225,0.25);
+}
+
+.input-box i{
+    color:#00ffe1;
+    font-size:18px;
+    margin-right:12px;
+}
+
+.input-box input{
+    width:100%;
+    background:transparent;
+    border:none;
+    outline:none;
+    color:#fff;
+    font-size:15px;
+}
+
+.input-box input::placeholder{
+    color:#8f97b2;
+}
+
+.main-btn{
+    width:100%;
+    height:58px;
+    border:none;
+    border-radius:20px;
+    background:linear-gradient(135deg,#00ffe1,#00a2ff);
+    color:#05111f;
+    font-size:17px;
+    font-weight:700;
+    margin-top:10px;
+    cursor:pointer;
+    transition:.35s;
+    box-shadow:0 0 25px rgba(0,255,225,0.35);
+}
+
+.signup-btn{
+    background:linear-gradient(135deg,#ff00c8,#8b5dff);
+    color:#fff;
+    box-shadow:0 0 25px rgba(255,0,200,0.35);
+}
+
+.main-btn:hover{
+    transform:translateY(-3px) scale(1.02);
+}
+
+.extra-text{
+    text-align:center;
+    color:#aab3cf;
+    margin-top:22px;
+    font-size:14px;
+}
+
+.extra-text span{
+    color:#00ffe1;
+    font-weight:600;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-8px);
+    }
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:480px){
+
+.logo-section h1{
+    font-size:28px;
+}
+
+.form-box{
+    padding:25px 18px;
+}
+
+.tab-btn{
+    height:52px;
+    font-size:15px;
+}
+
+.main-btn{
+    height:55px;
+}
+
+}

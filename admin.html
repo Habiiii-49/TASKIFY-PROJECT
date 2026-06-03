@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Panel</title>
+
+<link rel="stylesheet" href="admin.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar" id="sidebar">
+
+<div class="sidebar-top">
+
+<h2>Admin Panel</h2>
+
+<button class="close-btn"
+onclick="closeSidebar()">
+
+<i class="fa-solid fa-xmark"></i>
+
+</button>
+
+</div>
+
+<a onclick="showPage('dashboardPage')">
+<i class="fa-solid fa-chart-line"></i>
+Dashboard
+</a>
+
+<a onclick="showPage('usersPage')">
+<i class="fa-solid fa-users"></i>
+Users
+</a>
+
+<a onclick="showTasks()">
+<i class="fa-solid fa-list-check"></i>
+Tasks
+</a>
+
+<a onclick="openProofRequests()">
+<i class="fa-solid fa-image"></i>
+Proof Requests
+</a>
+
+<a onclick="showPage('vipPage')">
+<i class="fa-solid fa-crown"></i>
+VIP Plans
+</a>
+
+<a onclick="showPage('storePage')">
+<i class="fa-solid fa-store"></i>
+Store
+</a>
+
+<a onclick="showPage('servicePage')">
+<i class="fa-solid fa-cart-shopping"></i>
+Service Orders
+</a>
+
+<a onclick="showPage('eventsPage')">
+<i class="fa-solid fa-trophy"></i>
+Events
+</a>
+
+<a onclick="showPage('paymentsPage')">
+<i class="fa-solid fa-wallet"></i>
+Payments
+</a>
+
+<a onclick="showPage('checkinPage')">
+<i class="fa-solid fa-calendar-check"></i>
+Daily Check In
+</a>
+
+<a onclick="showPage('redeemPage')">
+<i class="fa-solid fa-gift"></i>
+Redeem Codes
+</a>
+
+<a onclick="showPage('linksPage')">
+<i class="fa-solid fa-link"></i>
+Links
+</a>
+
+<a onclick="showPage('supportPage')">
+<i class="fa-solid fa-headset"></i>
+Support Tickets
+</a>
+
+<a onclick="showPage('maintenancePage')">
+<i class="fa-solid fa-screwdriver-wrench"></i>
+Maintenance
+</a>
+
+</div>
+
+<!-- TOP BAR -->
+
+<div class="topbar">
+
+<button class="menu-btn"
+onclick="openSidebar()">
+
+<i class="fa-solid fa-bars"></i>
+
+</button>
+
+<h2>Dashboard</h2>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="content">
+
+<!-- DASHBOARD -->
+
+<div id="dashboardPage"
+class="page active-page">
+ 
+<h1 class="page-title">
+
+Admin Dashboard
+
+</h1>
+
+<div class="cards-grid">
+
+<div class="dash-card users-card"
+onclick="showUsers()">
+
+<h2>Total Users</h2>
+
+<h1>1</h1>
+
+</div>
+
+<div class="dash-card premium-card"
+onclick="showPremiumUsers()">
+
+<h2>Premium Users</h2>
+
+<h1>1</h1>
+
+</div>
+
+<div class="dash-card task-card"
+onclick="showTasks()">
+
+<h2>Active Tasks</h2>
+
+<h1 id="taskCounter">0</h1>
+
+</div>
+
+<div class="dash-card proof-card"
+onclick="openProofRequests()">
+
+<h2>Proof Requests</h2>
+
+<h1>0</h1>
+
+</div>
+
+
+
+<div class="dash-card store-card">
+
+<h2>Store Cards</h2>
+
+<h1>0</h1>
+
+</div>
+
+<div class="dash-card service-card">
+
+<h2>Service Orders</h2>
+
+<h1>0</h1>
+
+</div>
+
+<div class="dash-card event-card">
+
+<h2>Events</h2>
+
+<h1>0</h1>
+
+</div>
+
+<div class="dash-card ticket-card">
+
+<h2>Support Tickets</h2>
+
+<h1>0</h1>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+<!-- USERS PAGE -->
+
+<div id="usersPage"
+class="page">
+
+<h2 class="section-title">
+
+Users Section
+
+</h2>
+
+<div id="userData">
+
+</div>
+
+</div>
+
+<!-- PLACEHOLDER PAGES -->
+
+<div id="tasksPage" class="page">
+<h2>Tasks Section</h2>
+</div>
+
+<div id="proofPage" class="page">
+
+<h2 class="section-title">
+
+Proof Requests
+
+</h2>
+
+<div class="proof-grid">
+
+<div class="proof-type-card">
+
+<h3>
+Subscribe Proof
+</h3>
+
+<p>
+0 Requests
+</p>
+
+<button
+onclick="openSubscribeProof()">
+
+Open
+
+</button>
+
+</div>
+
+<div class="proof-type-card">
+
+<h3>
+Follow Proof
+</h3>
+
+<p>
+0 Requests
+</p>
+
+<button
+onclick="openFollowProof()">
+
+Open
+
+</button>
+
+</div>
+
+<div class="proof-type-card">
+
+<h3>
+Like Proof
+</h3>
+
+<p>
+0 Requests
+</p>
+
+<button
+onclick="openLikeProof()">
+
+Open
+
+</button>
+
+</div>
+
+<div class="proof-type-card">
+
+<h3>
+Comment Proof
+</h3>
+
+<p>
+0 Requests
+</p>
+
+<button
+onclick="openCommentProof()">
+
+Open
+
+</button>
+
+</div>
+
+<div class="proof-type-card">
+
+<h3>
+Page Like Proof
+</h3>
+
+<p>
+0 Requests
+</p>
+
+<button
+onclick="openPageLikeProof()">
+
+Open
+
+</button>
+
+</div>
+
+</div>
+
+<div id="proofContainer">
+
+</div>
+
+</div>
+
+<div id="vipPage" class="page">
+
+<h2 class="section-title">
+VIP Plans
+</h2>
+
+<div class="vip-main-grid">
+
+<div class="vip-home-card">
+
+<h3>
+VIP Plans
+</h3>
+
+<p>
+Create & Manage VIP Plans
+</p>
+
+<button onclick="openVipPlans()">
+Open
+</button>
+
+</div>
+
+<div class="vip-payment-card">
+
+<h3>
+VIP Plan Payments
+</h3>
+
+<p>
+View User Requests
+</p>
+
+<button onclick="openVipPayments()">
+Open
+</button>
+
+</div>
+
+</div>
+
+<div id="vipContainer">
+
+</div>
+
+</div>
+
+<div id="storePage" class="page">
+<h2>Store Section</h2>
+</div>
+
+<div id="servicePage" class="page">
+<h2>Service Orders</h2>
+</div>
+
+<div id="eventsPage" class="page">
+<h2>Events Section</h2>
+</div>
+
+<div id="paymentsPage" class="page">
+<h2>Payments Section</h2>
+</div>
+
+<div id="checkinPage" class="page">
+<h2>Daily Check In</h2>
+</div>
+
+<div id="redeemPage" class="page">
+<h2>Redeem Codes</h2>
+</div>
+
+<div id="linksPage" class="page">
+<h2>Links Section</h2>
+</div>
+
+<div id="supportPage" class="page">
+<h2>Support Tickets</h2>
+</div>
+
+<div id="maintenancePage" class="page">
+<h2>Maintenance</h2>
+</div>
+
+</div>
+
+<script>
+
+/* SIDEBAR */
+
+function openSidebar(){
+
+document.getElementById(
+"sidebar"
+).classList.add(
+"show-sidebar"
+);
+
+}
+
+function closeSidebar(){
+
+document.getElementById(
+"sidebar"
+).classList.remove(
+"show-sidebar"
+);
+
+}
+
+/* PAGE SWITCH */
+
+function showPage(pageId){
+
+document.querySelectorAll(
+".page"
+).forEach(page=>{
+
+page.style.display="none";
+
+});
+
+document.getElementById(
+pageId
+).style.display="block";
+
+closeSidebar();
+
+}
+
+/* TOTAL USERS */
+
+function showUsers(){
+
+showPage("usersPage");
+
+document.getElementById(
+"userData"
+).innerHTML = `
+
+<div class="user-card">
+
+<h3>
+Username :
+Hassaan
+</h3>
+
+<p>
+Email :
+hassaan@example.com
+</p>
+
+<p>
+Status :
+Free
+</p>
+
+<button class="ban-btn">
+Ban User
+</button>
+
+<button class="unban-btn">
+Unban User
+</button>
+
+</div>
+
+`;
+
+}
+
+/* PREMIUM USERS */
+
+function showPremiumUsers(){
+
+showPage("usersPage");
+
+document.getElementById(
+"userData"
+).innerHTML = `
+
+<div class="user-card">
+
+<h3>
+Username :
+Hassaan
+</h3>
+
+<p>
+Email :
+hassaan@example.com
+</p>
+
+<p>
+Status :
+Active
+</p>
+
+<button class="ban-btn">
+Ban User
+</button>
+
+<button class="unban-btn">
+Unban User
+</button>
+
+</div>
+
+`;
+
+}
+
+/* DEFAULT */
+
+let totalTasks = 0;
+
+showPage(
+"dashboardPage"
+);
+
+function showTasks(){
+
+showPage("tasksPage");
+
+document.getElementById(
+"tasksPage"
+).innerHTML = `
+
+<h2 class="section-title">
+Tasks Management
+</h2>
+
+<div class="cards-grid">
+
+<div class="dash-card users-card"
+onclick="showFreeTasks()">
+
+<h2>Free Users Tasks</h2>
+
+<h1>0</h1>
+
+</div>
+
+<div class="dash-card premium-card"
+onclick="showPremiumTasks()">
+
+<h2>Premium Users Tasks</h2>
+
+<h1>0</h1>
+
+</div>
+
+</div>
+
+<div id="taskContent"></div>
+
+`;
+
+}
+
+function showFreeTasks(){
+
+document.getElementById(
+"taskContent"
+).innerHTML = `
+
+<div class="user-card">
+
+<h3>Free Users Tasks</h3>
+
+<button class="ban-btn"
+onclick="openFreeTaskForm()">
+
++ Create Free Task
+
+</button>
+
+<div id="freeTaskForm"></div>
+
+<div id="freeTasksList"></div>
+
+</div>
+
+`;
+
+}
+
+function showPremiumTasks(){
+
+document.getElementById(
+"taskContent"
+).innerHTML = `
+
+<div class="user-card">
+
+<h3>Premium Users Tasks</h3>
+
+<button class="unban-btn"
+onclick="openPremiumTaskForm()">
+
++ Create Premium Task
+
+</button>
+
+<div id="premiumTaskForm"></div>
+
+<div id="premiumTasksList"></div>
+
+</div>
+
+`;
+
+}
+
+function createFreeTask(){
+
+document.getElementById(
+"taskContent"
+).innerHTML = `
+
+<div class="user-card">
+
+<h3>Create Free Task</h3>
+
+<input
+type="text"
+placeholder="Task Category"
+class="input-box">
+
+<input
+type="number"
+placeholder="Coins"
+class="input-box">
+
+<input
+type="text"
+placeholder="Task Link"
+class="input-box">
+
+<button class="ban-btn">
+
+Submit Task
+
+</button>
+
+</div>
+
+`;
+
+}
+
+function createPremiumTask(){
+
+document.getElementById(
+"taskContent"
+).innerHTML = `
+
+<div class="user-card">
+
+<h3>Create Premium Task</h3>
+
+<input
+type="text"
+placeholder="Task Category"
+class="input-box">
+
+<input
+type="number"
+placeholder="Coins"
+class="input-box">
+
+<input
+type="text"
+placeholder="Task Link"
+class="input-box">
+
+<button class="unban-btn">
+
+Submit Task
+
+</button>
+
+</div>
+
+`;
+
+}
+
+function openFreeTaskForm(){
+
+document.getElementById(
+"freeTaskForm"
+).innerHTML = `
+
+<div class="task-form">
+
+<select id="freePlatform"
+class="input-box">
+
+<option>YouTube</option>
+
+<option>TikTok</option>
+
+<option>Facebook</option>
+
+<option>Instagram</option>
+
+</select>
+
+<select id="freeType"
+class="input-box">
+
+<option>Video Watch</option>
+
+<option>Subscribe</option>
+
+<option>Video Like</option>
+
+<option>Follow</option>
+
+<option>Comment</option>
+
+<option>Page Like</option>
+
+</select>
+
+<input
+type="number"
+id="freeCoins"
+class="input-box"
+placeholder="Coins">
+
+<input
+type="text"
+id="freeLink"
+class="input-box"
+placeholder="Task Link">
+
+<button
+class="ban-btn"
+onclick="saveFreeTask()">
+
+Submit Task
+
+</button>
+
+</div>
+
+`;
+
+}
+
+function saveFreeTask(){
+
+let platform =
+document.getElementById(
+"freePlatform"
+).value;
+
+let type =
+document.getElementById(
+"freeType"
+).value;
+
+let coins =
+document.getElementById(
+"freeCoins"
+).value;
+
+let link =
+document.getElementById(
+"freeLink"
+).value;
+
+document.getElementById(
+"freeTasksList"
+).innerHTML += `
+
+<div class="task-card-box">
+
+<h3>${platform}</h3>
+
+<p>
+Task :
+${type}
+</p>
+
+<p>
+Version : 1
+</p>
+
+<p>
+Coins :
+${coins}
+</p>
+
+<p>
+Link :
+${link}
+</p>
+
+<button
+class="edit-btn"
+onclick="editTask(this)">
+
+Edit
+
+</button>
+
+<button
+class="delete-btn"
+onclick="deleteTask(this)">
+
+Delete
+
+</button>
+
+</div>
+
+`;
+
+totalTasks++;
+
+document.getElementById(
+"taskCounter"
+).innerText = totalTasks;
+
+}
+
+function openPremiumTaskForm(){
+
+document.getElementById(
+"premiumTaskForm"
+).innerHTML = `
+
+<div class="task-form">
+
+<select id="premiumPlatform"
+class="input-box">
+
+<option>YouTube</option>
+
+<option>TikTok</option>
+
+<option>Facebook</option>
+
+<option>Instagram</option>
+
+</select>
+
+<select id="premiumType"
+class="input-box">
+
+<option>Video Watch</option>
+
+<option>Subscribe</option>
+
+<option>Video Like</option>
+
+<option>Follow</option>
+
+<option>Comment</option>
+
+<option>Page Like</option>
+
+</select>
+
+<input
+type="number"
+id="premiumCoins"
+class="input-box"
+placeholder="Coins">
+
+<input
+type="text"
+id="premiumLink"
+class="input-box"
+placeholder="Task Link">
+
+<button
+class="unban-btn"
+onclick="savePremiumTask()">
+
+Submit Task
+
+</button>
+
+</div>
+
+`;
+
+}
+
+
+
+function savePremiumTask(){
+
+let platform =
+document.getElementById(
+"premiumPlatform"
+).value;
+
+let type =
+document.getElementById(
+"premiumType"
+).value;
+
+let coins =
+document.getElementById(
+"premiumCoins"
+).value;
+
+let link =
+document.getElementById(
+"premiumLink"
+).value;
+
+document.getElementById(
+"premiumTasksList"
+).innerHTML += `
+
+<div class="task-card-box">
+
+<h3>${platform}</h3>
+
+<p>
+Task :
+${type}
+</p>
+
+<p>
+Version : 1
+</p>
+
+<p>
+Coins :
+${coins}
+</p>
+
+<p>
+Link :
+${link}
+</p>
+
+<button
+class="edit-btn"
+onclick="editTask(this)">
+
+Edit
+
+</button>
+
+
+<button
+class="delete-btn"
+onclick="deleteTask(this)">
+
+Delete
+
+</button>
+
+</div>
+
+`;
+
+totalTasks++;
+
+document.getElementById(
+"taskCounter"
+).innerText = totalTasks;
+
+}
+
+function deleteTask(btn){
+
+btn.parentElement.remove();
+
+totalTasks--;
+
+if(totalTasks < 0){
+
+totalTasks = 0;
+
+}
+
+document.getElementById(
+"taskCounter"
+).innerText = totalTasks;
+
+}
+
+function editTask(btn){
+
+let card =
+btn.parentElement;
+
+let newCoins =
+prompt("Enter New Coins");
+
+let newLink =
+prompt("Enter New Link");
+
+if(newCoins){
+
+card.querySelectorAll("p")[1]
+.innerHTML =
+"Coins : " + newCoins;
+
+}
+
+if(newLink){
+
+card.querySelectorAll("p")[2]
+.innerHTML =
+"Link : " + newLink;
+
+}
+
+let versionText =
+card.querySelectorAll("p")[3];
+
+let currentVersion =
+parseInt(
+versionText.innerText.replace(
+"Version : ",
+""
+)
+);
+
+currentVersion++;
+
+versionText.innerHTML =
+"Version : " +
+currentVersion;
+
+alert(
+"Task Updated Successfully"
+);
+
+}
+
+function openSubscribeProof(){
+
+document.getElementById(
+"proofContainer"
+).innerHTML = `
+
+<div class="proof-request-card">
+
+<h3>
+Subscribe Proof
+</h3>
+
+<p>
+Username : Hassaan
+</p>
+
+<p>
+Task : YouTube Subscribe
+</p>
+
+<p>
+Status : Pending
+</p>
+
+<button class="approve-btn">
+
+Approve
+
+</button>
+
+<button class="reject-btn">
+
+Reject
+
+</button>
+
+</div>
+
+`;
+
+}
+
+function openProofRequests(){
+
+showPage("proofPage");
+
+}
+
+function openFollowProof(){
+
+document.getElementById(
+"proofContainer"
+).innerHTML = "<h3>Follow Proof Requests</h3>";
+
+}
+
+function openLikeProof(){
+
+document.getElementById(
+"proofContainer"
+).innerHTML = "<h3>Like Proof Requests</h3>";
+
+}
+
+function openCommentProof(){
+
+document.getElementById(
+"proofContainer"
+).innerHTML = "<h3>Comment Proof Requests</h3>";
+
+}
+
+function openPageLikeProof(){
+
+document.getElementById(
+"proofContainer"
+).innerHTML = "<h3>Page Like Proof Requests</h3>";
+
+}
+
+/* =========================
+PROOF REQUEST FUNCTIONS
+========================= */
+
+function openSubscribeProof(){
+
+document.getElementById(
+"proofContainer"
+).innerHTML = `
+
+<div class="proof-request-card">
+
+<h3>
+Subscribe Task Proof
+</h3>
+
+<p>
+Username : Hassaan
+</p>
+
+<p>
+Task : YouTube Subscribe
+</p>
+
+<img
+src="https://via.placeholder.com/300x180"
+class="proof-image">
+
+<button
+class="approve-proof-btn"
+onclick="approveProof(this)">
+
+Approve
+
+</button>
+
+<button
+class="reject-proof-btn"
+onclick="rejectProof(this)">
+
+Reject
+
+</button>
+
+</div>
+
+`;
+
+}
+
+
+function openFollowProof(){
+
+document.getElementById(
+"proofContainer"
+).innerHTML = `
+
+<div class="proof-request-card">
+
+<h3>
+Follow Task Proof
+</h3>
+
+<p>
+Username : Hassaan
+</p>
+
+<p>
+Task : Instagram Follow
+</p>
+
+<img
+src="https://via.placeholder.com/300x180"
+class="proof-image">
+
+<button
+class="approve-proof-btn"
+onclick="approveProof(this)">
+
+Approve
+
+</button>
+
+<button
+class="reject-proof-btn"
+onclick="rejectProof(this)">
+
+Reject
+
+</button>
+
+</div>
+
+`;
+
+}
+
+
+function openLikeProof(){
+
+document.getElementById(
+"proofContainer"
+).innerHTML = `
+
+<div class="proof-request-card">
+
+<h3>
+Video Like Proof
+</h3>
+
+<p>
+Username : Hassaan
+</p>
+
+<p>
+Task : Facebook Like
+</p>
+
+<img
+src="https://via.placeholder.com/300x180"
+class="proof-image">
+
+<button
+class="approve-proof-btn"
+onclick="approveProof(this)">
+
+Approve
+
+</button>
+
+<button
+class="reject-proof-btn"
+onclick="rejectProof(this)">
+
+Reject
+
+</button>
+
+</div>
+
+`;
+
+}
+
+
+function openCommentProof(){
+
+document.getElementById(
+"proofContainer"
+).innerHTML = `
+
+<div class="proof-request-card">
+
+<h3>
+Comment Proof
+</h3>
+
+<p>
+Username : Hassaan
+</p>
+
+<p>
+Task : YouTube Comment
+</p>
+
+<img
+src="https://via.placeholder.com/300x180"
+class="proof-image">
+
+<button
+class="approve-proof-btn"
+onclick="approveProof(this)">
+
+Approve
+
+</button>
+
+<button
+class="reject-proof-btn"
+onclick="rejectProof(this)">
+
+Reject
+
+</button>
+
+</div>
+
+`;
+
+}
+
+
+function openPageLikeProof(){
+
+document.getElementById(
+"proofContainer"
+).innerHTML = `
+
+<div class="proof-request-card">
+
+<h3>
+Page Like Proof
+</h3>
+
+<p>
+Username : Hassaan
+</p>
+
+<p>
+Task : Facebook Page Like
+</p>
+
+<img
+src="https://via.placeholder.com/300x180"
+class="proof-image">
+
+<button
+class="approve-proof-btn"
+onclick="approveProof(this)">
+
+Approve
+
+</button>
+
+<button
+class="reject-proof-btn"
+onclick="rejectProof(this)">
+
+Reject
+
+</button>
+
+</div>
+
+`;
+
+}
+
+
+/* APPROVE */
+
+function approveProof(btn){
+
+let card =
+btn.parentElement;
+
+card.innerHTML += `
+
+<p class="approved-status">
+
+✅ Approved
+
+</p>
+
+`;
+
+}
+
+
+/* REJECT */
+
+function rejectProof(btn){
+
+let card =
+btn.parentElement;
+
+card.innerHTML += `
+
+<p class="rejected-status">
+
+❌ Rejected
+
+</p>
+
+`;
+
+}
+
+function openVipPlans(){
+
+document.getElementById(
+"vipContainer"
+).innerHTML = `
+
+<div class="vip-create-card">
+
+<h2>
+Create VIP Plan
+</h2>
+
+<input
+id="vipName"
+placeholder="VIP Plan Name">
+
+<input
+id="vipPrice"
+placeholder="Price (PKR)">
+
+<input
+id="benefit1"
+placeholder="Benefit 1">
+
+<input
+id="benefit2"
+placeholder="Benefit 2">
+
+<input
+id="benefit3"
+placeholder="Benefit 3">
+
+<input
+id="benefit4"
+placeholder="Benefit 4">
+
+<input
+id="benefit5"
+placeholder="Benefit 5">
+
+<button
+class="create-vip-btn"
+onclick="createVipPlan()">
+
+Create VIP Plan
+
+</button>
+
+</div>
+
+<div id="vipPlansList">
+
+</div>
+
+`;
+
+loadVipPlans();
+
+}
+
+
+
+function createVipPlan(){
+
+let plans = JSON.parse(
+localStorage.getItem(
+"vipPlans"
+)) || [];
+
+let plan = {
+
+name:
+document.getElementById(
+"vipName"
+).value,
+
+price:
+document.getElementById(
+"vipPrice"
+).value,
+
+b1:
+document.getElementById(
+"benefit1"
+).value,
+
+b2:
+document.getElementById(
+"benefit2"
+).value,
+
+b3:
+document.getElementById(
+"benefit3"
+).value,
+
+b4:
+document.getElementById(
+"benefit4"
+).value,
+
+b5:
+document.getElementById(
+"benefit5"
+).value
+
+};
+
+plans.push(plan);
+
+localStorage.setItem(
+"vipPlans",
+JSON.stringify(plans)
+);
+
+openVipPlans();
+
+}
+
+
+
+function loadVipPlans(){
+
+let plans = JSON.parse(
+localStorage.getItem(
+"vipPlans"
+)) || [];
+
+let box = document.getElementById(
+"vipPlansList"
+);
+
+if(!box) return;
+
+box.innerHTML = "";
+
+plans.forEach((plan,index)=>{
+
+box.innerHTML += `
+
+<div class="saved-vip-card">
+
+<h3>
+${plan.name}
+</h3>
+
+<p>
+Price :
+PKR ${plan.price}
+</p>
+
+<p>${plan.b1}</p>
+
+<p>${plan.b2}</p>
+
+<p>${plan.b3}</p>
+
+<p>${plan.b4}</p>
+
+<p>${plan.b5}</p>
+
+<button
+class="delete-vip-btn"
+onclick="deleteVipPlan(${index})">
+
+Delete
+
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+
+
+function deleteVipPlan(index){
+
+let plans = JSON.parse(
+localStorage.getItem(
+"vipPlans"
+)) || [];
+
+plans.splice(index,1);
+
+localStorage.setItem(
+"vipPlans",
+JSON.stringify(plans)
+);
+
+loadVipPlans();
+
+}
+
+function openVipPayments(){
+
+document.getElementById(
+"vipContainer"
+).innerHTML = `
+
+<div id="vipPaymentRequests">
+
+<div class="vip-request-card">
+
+<h3>
+Hassaan
+</h3>
+
+<p>
+Plan :
+VIP Plan 1
+</p>
+
+<p>
+Price :
+PKR 500
+</p>
+
+<p>
+Transaction ID :
+TX123456
+</p>
+
+<img
+src="https://via.placeholder.com/350x200"
+class="vip-proof-img">
+
+<button
+class="vip-approve-btn"
+onclick="approveVip(this)">
+
+Approve
+
+</button>
+
+<button
+class="vip-reject-btn"
+onclick="rejectVip(this)">
+
+Reject
+
+</button>
+
+</div>
+
+</div>
+
+<div id="vipHistory">
+
+</div>
+
+`;
+
+}
+
+function approveVip(btn){
+
+let card =
+btn.parentElement;
+
+let username =
+card.querySelector("h3").innerText;
+
+let now =
+new Date().toLocaleString();
+
+document.getElementById(
+"vipHistory"
+).innerHTML += `
+
+<div class="vip-history approved-box">
+
+<h3>
+Approved
+</h3>
+
+<p>
+User :
+${username}
+</p>
+
+<p>
+Date :
+${now}
+</p>
+
+</div>
+
+`;
+
+card.remove();
+
+}
+
+
+
+function rejectVip(btn){
+
+let card =
+btn.parentElement;
+
+let username =
+card.querySelector("h3").innerText;
+
+let now =
+new Date().toLocaleString();
+
+document.getElementById(
+"vipHistory"
+).innerHTML += `
+
+<div class="vip-history rejected-box">
+
+<h3>
+Rejected
+</h3>
+
+<p>
+User :
+${username}
+</p>
+
+<p>
+Date :
+${now}
+</p>
+
+</div>
+
+`;
+
+card.remove();
+
+}
+
+</script>
+
+</body>
+</html>

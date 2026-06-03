@@ -1,0 +1,443 @@
+<!-- events.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Taskify Events</title>
+
+<link rel="stylesheet"
+href="events.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+
+<div class="events-container">
+
+<h1 class="events-title">
+🔥 Events Arena
+</h1>
+
+<p class="events-subtitle">
+Join Events & Win Huge Rewards
+</p>
+
+<!-- EVENT 1 -->
+
+<div class="event-card">
+
+<img
+src=""
+class="event-img">
+
+<div class="event-content">
+
+<h2>Mini Coins Battle</h2>
+
+<p>
+Entry Fee :
+<span>1500 Coins</span>
+</p>
+
+<p>
+Reward :
+<span>4000 Coins</span>
+</p>
+
+<p>
+Players :
+<span>4 Users</span>
+</p>
+
+<button
+onclick="joinEvent(
+'Mini Coins Battle',
+1500,
+3000,
+1
+)">
+
+Join Event
+
+</button>
+
+</div>
+
+</div>
+
+<!-- EVENT 2 -->
+
+<div class="event-card">
+
+<img
+src="https://i.imgur.com/x3KXH7B.jpeg"
+class="event-img">
+
+<div class="event-content">
+
+<h2>Pro Tournament</h2>
+
+<p>
+Entry Fee :
+<span>2000 Coins</span>
+</p>
+
+<p>
+Reward :
+<span>8000 Coins</span>
+</p>
+
+<p>
+Players :
+<span>6 Users</span>
+</p>
+
+<button
+onclick="joinEvent(
+'Pro Tournament',
+2000,
+6000,
+2
+)">
+
+Join Event
+
+</button>
+
+</div>
+
+</div>
+
+<!-- EVENT 3 -->
+
+<div class="event-card">
+
+<img
+src="https://i.imgur.com/q4iN9bL.jpeg"
+class="event-img">
+
+<div class="event-content">
+
+<h2>VIP Mega Event</h2>
+
+<p>
+Entry Fee :
+<span>5000 Coins</span>
+</p>
+
+<p>
+Reward :
+<span>Premium Plan Free</span>
+</p>
+
+<p>
+Players :
+<span>10 Users</span>
+</p>
+
+<button
+onclick="joinEvent(
+'VIP Mega Event',
+5000,
+0,
+3
+)">
+
+Join Event
+
+</button>
+
+</div>
+
+</div>
+
+<!-- EVENT 4 -->
+
+<div class="event-card">
+
+<img
+src="https://i.imgur.com/HfQ8x4L.jpeg"
+class="event-img">
+
+<div class="event-content">
+
+<h2>Ultimate Champion</h2>
+
+<p>
+Entry Fee :
+<span>10000 Coins</span>
+</p>
+
+<p>
+Reward :
+<span>Free Services + VIP</span>
+</p>
+
+<p>
+Players :
+<span>20 Users</span>
+</p>
+
+<button
+onclick="joinEvent(
+'Ultimate Champion',
+10000,
+0,
+4
+)">
+
+Join Event
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+
+<div class="bottom-nav">
+
+<a href="index.html" class="active-nav">
+
+<i class="fa-solid fa-house"></i>
+
+<span>Home</span>
+
+</a>
+
+
+<a href="task.html">
+
+<i class="fa-solid fa-list-check"></i>
+
+<span>Task</span>
+
+</a>
+
+
+<a href="store.html">
+
+<i class="fa-solid fa-crown"></i>
+
+<span>Store</span>
+
+</a>
+
+
+<a href="team.html">
+
+<i class="fa-solid fa-users"></i>
+
+<span>Team</span>
+
+</a>
+
+
+<a href="profile.html">
+
+<i class="fa-solid fa-user"></i>
+
+<span>Profile</span>
+
+</a>
+
+</div>
+
+<script>
+
+/* JOIN EVENT */
+
+function joinEvent(
+eventName,
+fee,
+reward,
+eventLevel
+){
+
+let coins =
+
+parseInt(
+localStorage.getItem("coins")
+) || 0;
+
+/* VIP CHECK */
+
+let vipLevel =
+
+parseInt(
+localStorage.getItem("vipLevel")
+) || 0;
+
+/* VIP FREE ACCESS */
+
+if(
+(eventLevel==1 && vipLevel>=1)
+||
+(eventLevel==2 && vipLevel>=2)
+||
+(eventLevel>=3 && vipLevel>=3)
+){
+
+saveEvent(
+eventName,
+fee,
+reward
+);
+
+alert(
+"VIP Access Granted"
+);
+
+return;
+
+}
+
+/* NORMAL USER */
+
+if(coins < fee){
+
+alert(
+"Not Enough Coins"
+);
+
+return;
+
+}
+
+/* REMOVE ENTRY */
+
+coins -= fee;
+
+localStorage.setItem(
+"coins",
+coins
+);
+
+/* SAVE EVENT */
+
+saveEvent(
+eventName,
+fee,
+reward
+);
+
+alert(
+"You Joined " +
+eventName
+);
+
+}
+
+
+
+/* SAVE EVENT */
+
+function saveEvent(
+eventName,
+fee,
+reward
+){
+
+let joinedEvents =
+
+JSON.parse(
+localStorage.getItem(
+"joinedEvents"
+)
+) || [];
+
+joinedEvents.push({
+
+name:eventName,
+
+fee:fee,
+
+reward:reward,
+
+status:"pending",
+
+date:new Date()
+
+});
+
+localStorage.setItem(
+"joinedEvents",
+JSON.stringify(joinedEvents)
+);
+
+}
+
+
+
+/* RANDOM WINNER SYSTEM */
+
+function finishEvent(){
+
+let joinedEvents =
+
+JSON.parse(
+localStorage.getItem(
+"joinedEvents"
+)
+) || [];
+
+joinedEvents.forEach((event)=>{
+
+let winChance =
+Math.floor(
+Math.random()*100
+);
+
+/* WIN */
+
+if(winChance > 60){
+
+let coins =
+
+parseInt(
+localStorage.getItem(
+"coins"
+)
+) || 0;
+
+coins += event.reward;
+
+localStorage.setItem(
+"coins",
+coins
+);
+
+alert(
+"You Won " +
+event.reward +
+" Coins"
+);
+
+}
+
+});
+
+}
+
+/* AUTO */
+
+setTimeout(()=>{
+
+finishEvent();
+
+},30000);
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Taskify - Store</title>
+
+<link rel="stylesheet" href="store.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+
+<div class="store-container">
+
+    <!-- TITLE -->
+
+    <h1 class="store-title">
+        Marketplace
+    </h1>
+
+    <!-- TOP BUTTONS -->
+
+    <div class="top-buttons">
+
+        <button class="top-btn active-btn"
+        onclick="showSection('plansSection',this)">
+            Plans
+        </button>
+
+        <button class="top-btn"
+        onclick="showSection('coinsSection',this)">
+            Coins To Service
+        </button>
+
+        <button class="top-btn"
+        onclick="showSection('buySection',this)">
+            Buy Service
+        </button>
+
+    </div>
+
+
+
+
+
+    <!-- ========================= -->
+    <!-- PLANS SECTION -->
+    <!-- ========================= -->
+
+    <div id="plansSection"
+    class="main-section active-section">
+
+        <div class="cards-grid">
+
+            <!-- VIP 1 -->
+
+            <div class="vip-card vip1">
+
+                <div class="vip-badge">
+                    VIP 1
+                </div>
+
+                <h2>Starter</h2>
+
+                <h1>350 PKR</h1>
+
+                <span class="month">
+                    Basic Membership
+                </span>
+
+                <div class="line"></div>
+
+                <ul>
+                    <li>
+                        <i class="fa-solid fa-coins"></i>
+                        1.5x Coins
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-list-check"></i>
+                        More Tasks
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-gift"></i>
+                        Small Gifts
+                    </li>
+                </ul>
+
+                <button
+                class="buy-btn"
+                onclick="openPlanPopup('VIP 1')">
+                    Buy Now
+                </button>
+
+            </div>
+
+            <!-- VIP 2 -->
+
+            <div class="vip-card vip2">
+
+                <div class="vip-badge">
+                    VIP 2
+                </div>
+
+                <h2>Standard</h2>
+
+                <h1>450 PKR</h1>
+
+                <span class="month">
+                    Premium Membership
+                </span>
+
+                <div class="line"></div>
+
+                <ul>
+                    <li>
+                        <i class="fa-solid fa-bolt"></i>
+                        2x Rewards
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-calendar"></i>
+                        Premium Events
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-wallet"></i>
+                        Double coins
+                    </li>
+                </ul>
+
+                <button
+                class="buy-btn"
+                onclick="openPlanPopup('VIP 2')">
+                    Buy Now
+                </button>
+
+            </div>
+
+            <!-- VIP 3 -->
+
+            <div class="vip-card vip3">
+
+                <div class="vip-badge">
+                    VIP 3
+                </div>
+
+                <h2>Professional</h2>
+
+                <h1>600 PKR</h1>
+
+                <span class="month">
+                    Ultimate Membership
+                </span>
+
+                <div class="line"></div>
+
+                <ul>
+
+                    <li>
+                        <i class="fa-solid fa-crown"></i>
+                        3x Rewards
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-gift"></i>
+                        Exclusive Gifts
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-users"></i>
+                        Triple coins
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-headset"></i>
+                        Priority Support
+                    </li>
+
+                </ul>
+
+                <button
+                class="buy-btn"
+                onclick="openPlanPopup('VIP 3')">
+                    Buy Now
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PLAN POPUP -->
+
+<div class="payment-popup"
+id="planPopup">
+
+<div class="payment-box">
+
+<span class="close-btn"
+onclick="closePlanPopup()">
+×
+</span>
+
+<h2>
+VIP Purchase
+</h2>
+
+<div class="wallet-methods">
+
+<div class="wallet-card payment-method"
+onclick="selectPlanMethod(this,'EasyPaisa')">
+
+<img src="https://img.icons8.com/color/96/wallet.png">
+
+<h3>EasyPaisa</h3>
+
+</div>
+
+<div class="wallet-card payment-method"
+onclick="selectPlanMethod(this,'JazzCash')">
+
+<img src="https://img.icons8.com/color/96/money-transfer.png">
+
+<h3>JazzCash</h3>
+
+</div>
+
+<!-- <div class="wallet-card payment-method"
+onclick="selectPlanMethod(this,'Binance')">
+
+<img src="https://img.icons8.com/color/96/binance.png">
+
+<h3>Binance</h3>
+
+</div> -->
+
+</div>
+
+<input type="text"
+placeholder="Transaction ID">
+
+<input type="file">
+
+<button class="buy-btn"
+onclick="sendPlanRequest()">
+
+Buy Plan
+
+</button>
+
+</div>
+
+</div>
+
+
+
+
+
+
+    <!-- ========================= -->
+    <!-- COINS TO SERVICE -->
+    <!-- ========================= -->
+
+    <div id="coinsSection"
+    class="main-section">
+
+        <!-- CATEGORY BUTTONS -->
+
+        <div class="category-buttons">
+
+            <button class="category-btn active-category"
+            onclick="showCoinCategory('tiktokCoins',this)">
+                TikTok
+            </button>
+
+            <button class="category-btn"
+            onclick="showCoinCategory('instagramCoins',this)">
+                Instagram
+            </button>
+
+            <button class="category-btn"
+            onclick="showCoinCategory('facebookCoins',this)">
+                Facebook
+            </button>
+
+            <button class="category-btn"
+            onclick="showCoinCategory('youtubeCoins',this)">
+                YouTube
+            </button>
+
+        </div>
+
+
+        <!-- TIKTOK -->
+
+        <div id="tiktokCoins"
+        class="coin-category active-coin">
+
+            <div class="cards-grid">
+
+                <div class="service-card">
+                    <h2>TikTok</h2>
+                    <h3>10000 Views</h3>
+
+                    <p>10000 Coins</p>
+
+                    <button class="buy-btn"
+                    onclick="openCoinPopup
+                    ('TikTok Views',10000)">
+                        Buy Now
+                    </button>
+                </div>
+
+                <div class="service-card">
+                    <h2>TikTok</h2>
+                    <h3>500 Followers</h3>
+
+                    <p>15000 Coins</p>
+
+                    <button class="buy-btn"
+                    onclick="openCoinPopup
+                    ('TikTok Followers',15000)">
+                        Buy Now
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- INSTAGRAM -->
+
+        <div id="instagramCoins"
+        class="coin-category">
+
+            <div class="cards-grid">
+
+                <div class="service-card">
+                    <h2>Instagram</h2>
+                    <h3>5000 Likes</h3>
+
+                    <p>8000 Coins</p>
+
+
+                    <button class="buy-btn"
+                    onclick="openCoinPopup
+                    ('Instagram Likes',15000)">
+                        Buy Now
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+            <!-- COINS SERVICE POPUP -->
+
+<div class="payment-popup"
+id="coinServicePopup">
+
+<div class="payment-box">
+
+<span class="close-btn"
+onclick="closeCoinPopup()">
+×
+</span>
+
+<h2>
+Coins To Service
+</h2>
+
+<select id="coinCategory">
+
+<option value="">
+Select Category
+</option>
+
+<option>
+TikTok
+</option>
+
+<option>
+YouTube
+</option>
+
+<option>
+Facebook
+</option>
+
+<option>
+Instagram
+</option>
+
+</select>
+
+<select id="serviceType">
+
+<option value="">
+Select Service
+</option>
+
+<option>
+Views
+</option>
+
+<option>
+Followers
+</option>
+
+<option>
+Likes
+</option>
+
+<option>
+Subscribers
+</option>
+
+<option>
+Comments
+</option>
+
+<option>
+Page Likes
+</option>
+
+</select>
+
+<input
+type="number"
+id="coinQuantity"
+placeholder="Enter Quantity">
+
+<input
+type="text"
+id="coinLink"
+placeholder="Paste Service Link">
+
+<button class="buy-btn"
+onclick="submitCoinService()">
+
+Buy Now
+
+</button>
+
+</div>
+
+</div>
+
+
+
+    <!-- ========================= -->
+    <!-- BUY SERVICE -->
+    <!-- ========================= -->
+
+    <div id="buySection"
+    class="main-section">
+
+        <!-- CATEGORY BUTTONS -->
+
+        <div class="category-buttons">
+
+            <button class="category-btn active-category2"
+            onclick="showBuyCategory('tiktokBuy',this)">
+                TikTok
+            </button>
+
+            <button class="category-btn"
+            onclick="showBuyCategory('instagramBuy',this)">
+                Instagram
+            </button>
+
+            <button class="category-btn"
+            onclick="showBuyCategory('facebookBuy',this)">
+                Facebook
+            </button>
+
+            <button class="category-btn"
+            onclick="showBuyCategory('youtubeBuy',this)">
+                YouTube
+            </button>
+
+            <button class="pending-btn"
+            onclick="openPending()">
+
+                Pending
+
+            <span id="pendingBadge">
+                   0
+                     </span>
+
+              </button>
+
+        </div>
+
+
+
+        <!-- TIKTOK BUY -->
+
+        <div id="tiktokBuy"
+        class="buy-category active-buy">
+
+            <div class="cards-grid">
+
+                <div class="service-card">
+
+                    <h2>TikTok</h2>
+
+                    <h3>TikTok Views</h3>
+
+                    <p>5K Views = 50 PKR</p>
+
+                    <button class="buy-btn"
+                    onclick="openPayment()">
+                        Buy Service
+                    </button>
+
+                </div>
+
+                <div class="service-card">
+
+                    <h2>TikTok</h2>
+
+                    <h3>TikTok Followers</h3>
+
+                    <p>1K Followers = 120 PKR</p>
+
+                    <button class="buy-btn"
+                    onclick="openPayment()">
+                        Buy Service
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+     <!-- PAYMENT POPUP -->
+
+<div class="payment-popup"
+id="paymentPopup">
+
+<div class="payment-box">
+
+<span class="close-btn"
+onclick="closePayment()">
+×
+</span>
+
+<h2>
+Buy Service
+</h2>
+
+<!-- PAYMENT METHODS -->
+
+<div class="wallet-methods">
+
+<div class="wallet-card payment-method"
+onclick="selectMethod(this,'EasyPaisa')">
+
+<img src="https://img.icons8.com/color/96/wallet.png">
+
+<h3>EasyPaisa</h3>
+
+</div>
+
+<div class="wallet-card payment-method"
+onclick="selectMethod(this,'JazzCash')">
+
+<img src="https://img.icons8.com/color/96/money-transfer.png">
+
+<h3>JazzCash</h3>
+
+</div>
+
+<!-- <div class="wallet-card payment-method"
+onclick="selectMethod(this,'Binance')">
+
+<img src="https://img.icons8.com/color/96/binance.png">
+
+<h3>Binance</h3>
+
+</div> -->
+
+</div>
+
+<input type="text"
+id="trxId"
+placeholder="Transaction ID">
+
+<input type="file"
+id="paymentProof">
+
+<select id="serviceSelect">
+
+<option value="">
+Select Cetegory
+</option>
+
+<option>TikTok</option>
+<option>YouTube</option>
+<option>Facebook</option>
+<option>Instagram</option>
+
+</select>
+
+<select id="serviceTypeSelect">
+
+<option value="">
+Select Service
+</option>
+
+<option>
+Views
+</option>
+
+<option>
+Followers
+</option>
+
+<option>
+Likes
+</option>
+
+<option>
+Subscribers
+</option>
+
+<option>
+Comments
+</option>
+
+<option>
+Page Likes
+</option>
+
+</select>
+
+<input type="number"
+id="quantity"
+placeholder="Quantity"
+onkeyup="calculatePrice()">
+
+<h3 id="finalPrice">
+0 PKR
+</h3>
+
+<button class="buy-btn"
+onclick="sendRequest()">
+Request Send
+</button>
+
+<p class="request-text">
+
+your request is accepted,
+than link box will open.
+After that, you can paste your link
+and click on Submit Order.
+
+</p>
+
+<input
+id="serviceLink"
+disabled>
+
+</div>
+
+</div>
+
+<!-- PENDING POPUP -->
+
+<div class="payment-popup"
+id="pendingPopup">
+
+<div class="payment-box">
+
+<span class="close-btn"
+onclick="closePending()">
+×
+</span>
+
+<h2>Pending Requests</h2>
+
+<div id="pendingList">
+
+<p style="
+text-align:center;
+color:#aaa;
+margin-top:20px;
+">
+
+No Request Approved By Admin Yet
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+
+<div class="bottom-nav">
+
+<a href="index.html" class="active-nav">
+
+<i class="fa-solid fa-house"></i>
+
+<span>Home</span>
+
+</a>
+
+
+<a href="task.html">
+
+<i class="fa-solid fa-list-check"></i>
+
+<span>Task</span>
+
+</a>
+
+
+<a href="store.html">
+
+<i class="fa-solid fa-crown"></i>
+
+<span>Store</span>
+
+</a>
+
+
+<a href="team.html">
+
+<i class="fa-solid fa-users"></i>
+
+<span>Team</span>
+
+</a>
+
+
+<a href="profile.html">
+
+<i class="fa-solid fa-user"></i>
+
+<span>Profile</span>
+
+</a>
+
+</div>
+
+<script>
+
+/* =========================
+SECTION BUTTONS
+========================= */
+
+function showSection(sectionId,button){
+
+document.querySelectorAll('.main-section')
+.forEach(section=>{
+section.style.display='none';
+});
+
+document.getElementById(sectionId)
+.style.display='block';
+
+document.querySelectorAll('.top-btn')
+.forEach(btn=>{
+btn.classList.remove('active-btn');
+});
+
+button.classList.add('active-btn');
+
+}
+
+/* DEFAULT */
+
+document.getElementById('plansSection')
+.style.display='block';
+
+
+
+/* =========================
+COINS CATEGORY
+========================= */
+
+function showCoinCategory(categoryId,button){
+
+document.querySelectorAll('.coin-category')
+.forEach(category=>{
+category.style.display='none';
+});
+
+document.getElementById(categoryId)
+.style.display='block';
+
+document.querySelectorAll(
+'#coinsSection .category-btn'
+).forEach(btn=>{
+btn.classList.remove('active-category');
+});
+
+button.classList.add('active-category');
+
+}
+
+/* DEFAULT */
+
+document.getElementById('tiktokCoins')
+.style.display='block';
+
+
+
+/* =========================
+BUY CATEGORY
+========================= */
+
+function showBuyCategory(categoryId,button){
+
+document.querySelectorAll('.buy-category')
+.forEach(category=>{
+category.style.display='none';
+});
+
+document.getElementById(categoryId)
+.style.display='block';
+
+document.querySelectorAll(
+'#buySection .category-btn'
+).forEach(btn=>{
+btn.classList.remove('active-category2');
+});
+
+button.classList.add('active-category2');
+
+}
+
+/* DEFAULT */
+
+document.getElementById('tiktokBuy')
+.style.display='block';
+
+
+
+/* =========================
+PAYMENT POPUP
+========================= */
+
+function openPayment(){
+
+document.getElementById(
+'paymentPopup'
+).style.display='flex';
+
+}
+
+function closePayment(){
+
+document.getElementById(
+'paymentPopup'
+).style.display='none';
+
+}
+
+
+
+/* =========================
+PLAN POPUP
+========================= */
+
+let selectedPlan="";
+
+function openPlanPopup(plan){
+
+selectedPlan=plan;
+
+document.getElementById(
+'planPopup'
+).style.display='flex';
+
+}
+
+function closePlanPopup(){
+
+document.getElementById(
+'planPopup'
+).style.display='none';
+
+}
+
+
+
+/* =========================
+SELECT PAYMENT METHOD
+========================= */
+
+let selectedMethod="";
+
+function selectMethod(element,method){
+
+document.querySelectorAll(
+'#paymentPopup .payment-method'
+).forEach(card=>{
+
+card.classList.remove(
+'active-method'
+);
+
+});
+
+element.classList.add(
+'active-method'
+);
+
+selectedMethod=method;
+
+}
+
+
+
+/* =========================
+SELECT PLAN METHOD
+========================= */
+
+let selectedPlanMethod="";
+
+function selectPlanMethod(element,method){
+
+document.querySelectorAll(
+'#planPopup .payment-method'
+).forEach(card=>{
+
+card.classList.remove(
+'active-method'
+);
+
+});
+
+element.classList.add(
+'active-method'
+);
+
+selectedPlanMethod=method;
+
+}
+
+
+
+/* =========================
+PRICE CALCULATOR
+========================= */
+
+function calculatePrice(){
+
+let qty=
+document.getElementById(
+'quantity'
+).value;
+
+if(qty==""){
+
+document.getElementById(
+'finalPrice'
+).innerHTML='0 PKR';
+
+return;
+
+}
+
+let total=(qty/5000)*50;
+
+document.getElementById(
+'finalPrice'
+).innerHTML=
+total+' PKR';
+
+}
+
+
+/* =========================
+PLAN REQUEST
+========================= */
+
+function sendPlanRequest(){
+
+if(selectedPlanMethod==""){
+
+alert(
+'Select Payment Method'
+);
+
+return;
+
+}
+
+alert(
+selectedPlan+
+' Request Sent Successfully'
+);
+
+closePlanPopup();
+
+}
+
+
+
+/* =========================
+COIN SERVICE 
+========================= */
+
+
+/* =========================
+COIN SERVICE POPUP
+========================= */
+
+let selectedService="";
+let selectedCoins=0;
+
+function openCoinPopup(
+service,
+coins
+){
+
+selectedService=service;
+
+selectedCoins=coins;
+
+document.getElementById(
+"coinServicePopup"
+).style.display="flex";
+
+}
+
+/* CLOSE */
+
+function closeCoinPopup(){
+
+document.getElementById(
+"coinServicePopup"
+).style.display="none";
+
+}
+
+/* SUBMIT */
+
+function submitCoinService(){
+
+let category =
+
+document.getElementById(
+"coinCategory"
+).value;
+
+let serviceType =
+
+document.getElementById(
+"serviceType"
+).value;
+
+let quantity =
+
+document.getElementById(
+"coinQuantity"
+).value;
+
+let link =
+
+document.getElementById(
+"coinLink"
+).value;
+
+/* VALIDATION */
+
+if(
+category=="" ||
+serviceType=="" ||
+quantity=="" ||
+link==""
+){
+
+alert(
+"Fill All Fields"
+);
+
+return;
+
+}
+
+/* CHECK QUANTITY */
+
+if(
+parseInt(quantity)
+!== selectedCoins
+){
+
+alert(
+"Please Enter Correct Quantity"
+);
+
+return;
+
+}
+
+/* USER COINS */
+
+let userCoins =
+
+parseInt(
+localStorage.getItem(
+"coins"
+)
+) || 0;
+
+/* CHECK */
+
+if(userCoins < selectedCoins){
+
+alert(
+"Not Enough Coins"
+);
+
+return;
+
+}
+
+/* CUT COINS */
+
+userCoins -= selectedCoins;
+
+localStorage.setItem(
+"coins",
+userCoins
+);
+
+/* SAVE REQUEST */
+
+let requests =
+
+JSON.parse(
+localStorage.getItem(
+"coinServiceRequests"
+)
+) || [];
+
+requests.push({
+
+service:selectedService,
+
+category:category,
+
+serviceType:serviceType,
+
+quantity:quantity,
+
+link:link,
+
+coins:selectedCoins,
+
+status:"Pending"
+
+});
+
+/* SAVE */
+
+localStorage.setItem(
+
+"coinServiceRequests",
+
+JSON.stringify(requests)
+
+);
+
+/* UPDATE DASHBOARD */
+
+let balance =
+document.getElementById(
+"coinsBalance"
+);
+
+if(balance){
+
+balance.innerHTML =
+userCoins + " Coins";
+
+}
+
+/* SUCCESS */
+
+alert(
+"Request Sent Successfully"
+);
+
+closeCoinPopup();
+
+}
+
+
+
+/* =========================
+ADMIN REQUEST SYSTEM
+========================= */
+
+let adminRequests =
+
+JSON.parse(
+localStorage.getItem(
+"adminRequests"
+)
+) || [];
+
+/* SEND REQUEST */
+
+function sendRequest(){
+
+let trx =
+document.getElementById(
+'trxId'
+).value;
+
+let qty =
+document.getElementById(
+'quantity'
+).value;
+
+let service =
+document.getElementById(
+'serviceSelect'
+).value;
+
+let proof =
+document.getElementById(
+'paymentProof'
+).files[0];
+
+let price =
+document.getElementById(
+'finalPrice'
+).innerText;
+
+/* CHECK */
+
+if(selectedMethod==""){
+
+alert(
+"Select Payment Method"
+);
+
+return;
+
+}
+
+if(
+trx=="" ||
+qty==""
+){
+
+alert(
+"Fill All Fields"
+);
+
+return;
+
+}
+
+if(!proof){
+
+alert(
+"Upload Payment Proof"
+);
+
+return;
+
+}
+
+/* SAVE ADMIN REQUEST */
+
+adminRequests.push({
+
+service:service,
+
+quantity:qty,
+
+price:price,
+
+method:selectedMethod,
+
+trx:trx,
+
+status:"Pending Approval"
+
+});
+
+/* SAVE */
+
+localStorage.setItem(
+
+"adminRequests",
+
+JSON.stringify(adminRequests)
+
+);
+
+alert(
+"Request Sent To Admin"
+);
+
+closePayment();
+
+}
+
+/* =========================
+NOTIFICATION SYSTEM
+========================= */
+
+function updatePendingBadge(){
+
+let approved =
+
+JSON.parse(
+localStorage.getItem(
+"approvedRequests"
+)
+) || [];
+
+let rejected =
+
+JSON.parse(
+localStorage.getItem(
+"rejectedRequests"
+)
+) || [];
+
+let total =
+approved.length + rejected.length;
+
+let badge =
+document.getElementById(
+"pendingBadge"
+);
+
+badge.innerText = total;
+
+/* HIDE */
+
+if(total <= 0){
+
+badge.style.display="none";
+
+}else{
+
+badge.style.display="flex";
+
+}
+
+}
+
+/* LOAD */
+
+updatePendingBadge();
+
+/* =========================
+OPEN PENDING
+========================= */
+
+function openPending(){
+
+/* REMOVE BADGE */
+
+document.getElementById(
+"pendingBadge"
+).style.display="none";
+
+/* OPEN POPUP */
+
+document.getElementById(
+"pendingPopup"
+).style.display="flex";
+
+/* GET DATA */
+
+let approved =
+
+JSON.parse(
+localStorage.getItem(
+"approvedRequests"
+)
+) || [];
+
+let rejected =
+
+JSON.parse(
+localStorage.getItem(
+"rejectedRequests"
+)
+) || [];
+
+let list =
+document.getElementById(
+"pendingList"
+);
+
+/* EMPTY */
+
+if(
+approved.length==0 &&
+rejected.length==0
+){
+
+list.innerHTML=`
+
+<p style="
+text-align:center;
+color:#aaa;
+margin-top:20px;
+">
+
+No Request Approved By Admin Yet
+
+</p>
+
+`;
+
+return;
+
+}
+
+/* RESET */
+
+list.innerHTML="";
+
+/* APPROVED */
+
+approved.forEach((item,index)=>{
+
+list.innerHTML += `
+
+<div class="service-card"
+style="margin-bottom:15px;">
+
+<h2>
+${item.service}
+</h2>
+
+<h3>
+Quantity :
+${item.quantity}
+</h3>
+
+<p>
+Price :
+${item.price}
+</p>
+
+<p style="
+color:#00ff99;
+font-weight:700;
+">
+
+Approved By Admin
+
+</p>
+
+<input type="text"
+id="serviceLink${index}"
+placeholder="Paste Service Link">
+
+<button class="buy-btn"
+onclick="
+submitApprovedOrder(${index})
+">
+
+Submit Order
+
+</button>
+
+</div>
+
+`;
+
+});
+
+/* REJECTED */
+
+rejected.forEach((item)=>{
+
+list.innerHTML += `
+
+<div class="service-card"
+style="
+margin-bottom:15px;
+border:1px solid red;
+">
+
+<h2 style="
+color:red;
+">
+Request Rejected
+</h2>
+
+<p style="
+line-height:1.7;
+color:#ffb3b3;
+">
+
+User entered incorrect information
+or uploaded a fake payment
+screenshot. Therefore your
+request has been rejected by admin.
+
+</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+/* =========================
+ADMIN REJECT SYSTEM
+========================= */
+
+function rejectRequest(data){
+
+let rejected =
+
+JSON.parse(
+localStorage.getItem(
+"rejectedRequests"
+)
+) || [];
+
+rejected.push(data);
+
+localStorage.setItem(
+
+"rejectedRequests",
+
+JSON.stringify(rejected)
+
+);
+
+/* UPDATE */
+
+updatePendingBadge();
+
+}
+
+/* =========================
+ADMIN APPROVE SYSTEM
+========================= */
+
+function approveRequest(data){
+
+let approved =
+
+JSON.parse(
+localStorage.getItem(
+"approvedRequests"
+)
+) || [];
+
+approved.push(data);
+
+localStorage.setItem(
+
+"approvedRequests",
+
+JSON.stringify(approved)
+
+);
+
+/* UPDATE */
+
+updatePendingBadge();
+
+}
+
+/* CLOSE */
+
+function closePending(){
+
+document.getElementById(
+"pendingPopup"
+).style.display="none";
+
+}
+
+/* =========================
+FINAL SUBMIT
+========================= */
+
+function submitApprovedOrder(index){
+
+let link =
+document.getElementById(
+"serviceLink"+index
+).value;
+
+if(link==""){
+
+alert(
+"Paste Service Link"
+);
+
+return;
+
+}
+
+alert(
+"Order Sent To SMM Panel"
+);
+
+}
+
+</script>
+
+
+</body>
+</html>

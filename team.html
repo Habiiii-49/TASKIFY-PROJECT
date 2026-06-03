@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Team</title>
+
+<link rel="stylesheet" href="team.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 class="page-title">My Team</h1>
+
+<!-- REFERRAL LEVELS -->
+
+<div class="referral-box">
+
+<h2>Referral Levels</h2>
+
+<div class="levels">
+
+<div class="level-card level1">
+<h3>Level 1</h3>
+<p>10%</p>
+</div>
+
+<div class="level-card level2">
+<h3>Level 2</h3>
+<p>5%</p>
+</div>
+
+<div class="level-card level3">
+<h3>Level 3</h3>
+<p>3%</p>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- STATS -->
+
+<div class="stats-grid">
+
+<div class="stats-card"">
+<h2 id="totalReferralCount">0</h2>
+<p>Total Referrals</p>
+</div>
+
+<div class="stats-card">
+<h2 id="premiumReferralCount">0</h2>
+<p>Premium Referrals</p>
+</div>
+
+</div>
+
+
+<!-- MISSIONS -->
+
+<div class="mission-box">
+
+<h2>Referral Missions</h2>
+
+<!-- MISSION 1 -->
+
+<div class="mission">
+
+<div class="mission-top">
+
+<h3>Invite 5 Members</h3>
+
+<span id="mission1Text">0/5</span>
+
+</div>
+
+<div class="progress">
+
+<div class="progress-fill fill1" id="mission1Bar"></div>
+
+</div>
+
+<p>Reward: 200 Coins</p>
+
+</div>
+
+
+<!-- MISSION 2 -->
+
+<div class="mission">
+
+<div class="mission-top">
+
+<h3>Invite 10 Members</h3>
+
+<span id="mission2Text">0/10</span>
+
+</div>
+
+<div class="progress">
+
+<div class="progress-fill fill2" id="mission2Bar"></div>
+
+</div>
+
+<p>Reward: 500 Coins</p>
+
+</div>
+
+
+<!-- MISSION 3 -->
+
+<div class="mission">
+
+<div class="mission-top">
+
+<h3>Invite 20 Members</h3>
+
+<span mission3Text>0/20</span>
+
+</div>
+
+<div class="progress">
+
+<div class="progress-fill fill3" mission3Bar></div>
+
+</div>
+
+<p>Reward: 2000 Coins</p>
+
+</div>
+
+</div>
+
+
+<!-- REFERRAL LINK -->
+
+<div class="refer-link">
+
+<input type="text" id="referralLink"
+value="https://taskify.com/ref/hassaan">
+
+<button onclick="copyReferral()">Copy Link</button>
+
+</div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+
+<div class="bottom-nav">
+
+<a href="index.html" class="active-nav">
+
+<i class="fa-solid fa-house"></i>
+
+<span>Home</span>
+
+</a>
+
+
+<a href="task.html">
+
+<i class="fa-solid fa-list-check"></i>
+
+<span>Task</span>
+
+</a>
+
+
+<a href="store.html">
+
+<i class="fa-solid fa-crown"></i>
+
+<span>Store</span>
+
+</a>
+
+
+<a href="team.html">
+
+<i class="fa-solid fa-users"></i>
+
+<span>Team</span>
+
+</a>
+
+
+<a href="profile.html">
+
+<i class="fa-solid fa-user"></i>
+
+<span>Profile</span>
+
+</a>
+
+</div>
+
+<script>
+
+    /* =====================================
+COPY REFERRAL LINK
+===================================== */
+
+function copyReferral(){
+
+let copyText =
+
+document.getElementById(
+"referralLink"
+);
+
+/* COPY */
+
+navigator.clipboard.writeText(
+copyText.value
+);
+
+/* SUCCESS */
+
+alert(
+"Referral Link Copied Successfully"
+);
+
+}
+
+
+
+/* =====================================
+TOTAL REFERRALS
+===================================== */
+
+let totalReferrals =
+
+parseInt(
+localStorage.getItem(
+"totalReferrals"
+)
+) || 0;
+
+
+
+/* =====================================
+PREMIUM REFERRALS
+===================================== */
+
+let premiumReferrals =
+
+parseInt(
+localStorage.getItem(
+"premiumReferrals"
+)
+) || 0;
+
+
+
+/* =====================================
+REFERRAL COINS
+===================================== */
+
+let referralCoins =
+
+parseInt(
+localStorage.getItem(
+"referralCoins"
+)
+) || 0;
+
+
+
+/* =====================================
+UPDATE UI
+===================================== */
+
+function updateReferralUI(){
+
+/* TOTAL REFERRALS */
+
+document.getElementById(
+"totalReferralCount"
+).innerText =
+totalReferrals;
+
+
+/* PREMIUM REFERRALS */
+
+document.getElementById(
+"premiumReferralCount"
+).innerText =
+premiumReferrals;
+
+
+/* REFERRAL COINS */
+
+let referralCoinsBox =
+
+document.getElementById(
+"referralCoins"
+);
+
+if(referralCoinsBox){
+
+referralCoinsBox.innerText =
+referralCoins;
+
+}
+
+
+
+/* =====================================
+MISSION 1
+===================================== */
+
+let mission1 =
+
+Math.min(
+totalReferrals,
+5
+);
+
+document.getElementById(
+"mission1Text"
+).innerText =
+mission1 + "/5";
+
+document.getElementById(
+"mission1Bar"
+).style.width =
+(mission1 / 5) * 100 + "%";
+
+
+
+/* =====================================
+MISSION 2
+===================================== */
+
+let mission2 =
+
+Math.min(
+totalReferrals,
+10
+);
+
+document.getElementById(
+"mission2Text"
+).innerText =
+mission2 + "/10";
+
+document.getElementById(
+"mission2Bar"
+).style.width =
+(mission2 / 10) * 100 + "%";
+
+
+
+/* =====================================
+MISSION 3
+===================================== */
+
+let mission3 =
+
+Math.min(
+totalReferrals,
+20
+);
+
+document.getElementById(
+"mission3Text"
+).innerText =
+mission3 + "/20";
+
+document.getElementById(
+"mission3Bar"
+).style.width =
+(mission3 / 20) * 100 + "%";
+
+}
+
+
+
+/* =====================================
+ADD REFERRAL
+===================================== */
+
+function addReferral(isPremium=false){
+
+/* TOTAL */
+
+totalReferrals++;
+
+localStorage.setItem(
+"totalReferrals",
+totalReferrals
+);
+
+
+/* PREMIUM */
+
+if(isPremium){
+
+premiumReferrals++;
+
+localStorage.setItem(
+"premiumReferrals",
+premiumReferrals
+);
+
+}
+
+
+/* UPDATE */
+
+updateReferralUI();
+
+}
+
+
+
+/* =====================================
+REFERRAL COMMISSION
+===================================== */
+
+function giveReferralCommission(
+coinsEarned
+){
+
+/* LEVEL 1 */
+
+let level1 =
+
+Math.floor(
+coinsEarned * 0.10
+);
+
+/* LEVEL 2 */
+
+let level2 =
+
+Math.floor(
+coinsEarned * 0.05
+);
+
+/* LEVEL 3 */
+
+let level3 =
+
+Math.floor(
+coinsEarned * 0.03
+);
+
+/* TOTAL */
+
+let totalCommission =
+
+level1 +
+level2 +
+level3;
+
+
+/* SAVE REFERRAL COINS */
+
+referralCoins +=
+totalCommission;
+
+localStorage.setItem(
+"referralCoins",
+referralCoins
+);
+
+
+/* ADD DASHBOARD COINS */
+
+let currentCoins =
+
+parseInt(
+localStorage.getItem(
+"coins"
+)
+) || 0;
+
+currentCoins +=
+totalCommission;
+
+localStorage.setItem(
+"coins",
+currentCoins
+);
+
+
+/* UPDATE */
+
+updateReferralUI();
+
+}
+
+
+
+/* =====================================
+MISSION REWARDS
+===================================== */
+
+function claimMissionReward(
+mission
+){
+
+let currentCoins =
+
+parseInt(
+localStorage.getItem(
+"coins"
+)
+) || 0;
+
+
+/* ===== MISSION 1 ===== */
+
+if(
+mission == 1 &&
+totalReferrals >= 5
+){
+
+currentCoins += 200;
+
+alert(
+"200 Coins Added Successfully"
+);
+
+}
+
+
+/* ===== MISSION 2 ===== */
+
+if(
+mission == 2 &&
+totalReferrals >= 10
+){
+
+currentCoins += 500;
+
+alert(
+"500 Coins Added Successfully"
+);
+
+}
+
+
+/* ===== MISSION 3 ===== */
+
+if(
+mission == 3 &&
+totalReferrals >= 20
+){
+
+currentCoins += 2000;
+
+alert(
+"2000 Coins Added Successfully"
+);
+
+}
+
+
+/* SAVE */
+
+localStorage.setItem(
+"coins",
+currentCoins
+);
+
+}
+
+
+
+/* =====================================
+LOAD SYSTEM
+===================================== */
+
+updateReferralUI();
+
+
+       </script>
+</body>
+</html>

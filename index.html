@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taskify Dashboard</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- FONT AWESOME -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+</head>
+<body>
+
+<div class="bg blur1"></div>
+<div class="bg blur2"></div>
+<div class="bg blur3"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+
+  <div class="sidebar-top">
+    <div class="profile-box">
+      <img src="https://i.pravatar.cc/100" alt="">
+      <div>
+        <h3>Hassaan</h3>
+        <p>VIP 1 User</p>
+      </div>
+    </div>
+
+    <i class="fa-solid fa-xmark close-sidebar" id="closeSidebar"></i>
+  </div>
+
+  <div class="sidebar-menu">
+
+    
+
+           <!-- SIDEBAR PAGES LINKS -->
+
+           
+<a href="index.html">
+
+<i class="fa-solid fa-house"></i>
+
+Home
+
+</a>
+
+
+<a href="task.html">
+
+<i class="fa-solid fa-list-check"></i>
+
+Tasks
+
+</a>
+
+
+<a href="store.html">
+
+<i class="fa-solid fa-crown"></i>
+
+Store
+
+</a>
+
+
+<a href="team.html">
+
+<i class="fa-solid fa-users"></i>
+
+Team
+
+</a>
+
+
+<a href="profile.html">
+
+<i class="fa-solid fa-user"></i>
+
+Profile
+
+</a>
+
+
+<a href="events.html">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Events
+
+
+<a href="contact.html">
+
+<i class="fa-solid fa-headset"></i>
+
+Contact Admin
+
+</a>
+
+
+<a href="about.html">
+
+<i class="fa-solid fa-circle-info"></i>
+
+About Us
+
+</a>
+
+
+<a href="login.html">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</a>
+
+  </div>
+
+
+  <!-- SIDEBAR -->
+
+<div class="sidebar" id="sidebar">
+
+<div class="sidebar-top">
+
+<h2>Taskify</h2>
+
+<i class="fa-solid fa-xmark"
+onclick="closeSidebar()"></i>
+
+</div>
+
+
+<div class="sidebar-menu">
+
+
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MAIN -->
+<div class="main-container">
+
+  <!-- HEADER -->
+  <div class="top-header">
+
+    <div class="menu-btn" id="menuBtn">
+      <i class="fa-solid fa-bars"></i>
+    </div>
+
+    <h1>Taskify</h1>
+
+     <a href="store.html" class="wallet-link">
+
+<img src="https://img.icons8.com/color/96/wallet.png">
+
+</a> 
+
+  </div>
+
+
+  <!-- USER CARD -->
+  <div class="balance-card">
+
+    <div class="balance-top">
+      <div>
+        <h2>Hi Hassaan 👋</h2>
+        <p>Welcome Back</p>
+      </div>
+
+      <img src="https://i.pravatar.cc/100" alt="">
+    </div>
+
+    <!-- COINS CONTAINER -->
+
+<div class="coins-box">
+
+<div class="coins-top">
+
+<div>
+
+<p>
+Your Balance
+</p>
+
+</div>
+
+<i class="fa-solid fa-coins"></i>
+
+</div>
+
+<h1 id="coinsBalance">
+0 Coins
+</h1>
+
+
+</div>
+
+
+  <!-- DAILY CHECK IN -->
+  <div class="section-title">
+    <h2>Daily Check-In</h2>
+  </div>
+
+  <p id="checkinTimer"></p>
+
+  <div class="checkin-box">
+
+<!-- <h3>Daily Check In</h3> -->
+
+<button class="claim-btn"
+onclick="dailyCheckin()">
+
+Claim Coins
+
+</button>
+
+</div>
+
+  <div class="checkin-row">
+
+    <div class="check-card active">
+      <span>Day 1</span>
+      <h3 class="checkin-day" id="day1">25</h3>
+    </div>
+
+    <div class="check-card">
+      <span>Day 2</span>
+      <h3 class="checkin-day" id="day2">30</h3>
+    </div>
+
+    <div class="check-card">
+      <span>Day 3</span>
+      <h3 class="checkin-day" id="day3">40</h3>
+    </div>
+
+    <div class="check-card">
+      <span>Day 4</span>
+      <h3 class="checkin-day" id="day4">60</h3>
+    </div>
+
+    <div class="check-card">
+      <span>Day 5</span>
+      <h3 class="checkin-day" id="day5">100</h3>
+    </div>
+
+     <div class="check-card">
+      <span>Day 6</span>
+      <h3 class="checkin-day" id="day6">150</h3>
+    </div>
+
+     <div class="check-card">
+      <span>Day 7</span>
+      <h3 class="checkin-day" id="day7">Surprise Box</h3>
+    </div>
+    
+
+  </div>
+
+
+  <!-- PROMO -->
+  <div class="promo-box">
+
+    <input type="text" placeholder="Enter Promo Code" id="promoInput">
+
+    <button class="promo-box"
+     onclick="redeemCode()">
+
+      Redeem
+
+              </button>
+
+    <!-- <button>Redeem</button> -->
+
+  </div>
+
+  <!-- QUICK ACTIONS HTML -->
+<div class="action-grid">
+
+  <a href="task.html">
+    <div class="action-card cyan">
+      <i class="fa-solid fa-list-check"></i>
+      <h3>Tasks</h3>
+    </div>
+  </a>
+
+  <a href="Store.html">
+    <div class="action-card purple">
+      <i class="fa-solid fa-crown"></i>
+      <h3>Store</h3>
+    </div>
+  </a>
+
+  <a href="profile.html">
+    <div class="action-card orange">
+      <i class="fa-solid fa-user"></i>
+      <h3>Profile</h3>
+    </div>
+  </a>
+
+  <a href="team.html">
+    <div class="action-card green">
+      <i class="fa-solid fa-users"></i>
+      <h3>Team</h3>
+    </div>
+  </a>
+
+</div>
+
+
+  <!-- FEATURED TASKS -->
+  <div class="section-title task-head">
+    <h2>Featured Tasks</h2>
+    <button>See All</button>
+  </div>
+
+  <div class="task-row">
+
+    <div class="task-card">
+
+      <div class="task-top">
+        <i class="fa-brands fa-tiktok"></i>
+        <span>+40 Coins</span>
+      </div>
+
+      <h3>Watch Video</h3>
+      <p>TikTok Task</p>
+
+      <button onclick="startTask(1)">Start Task</button>
+
+    </div>
+
+
+    <div class="task-card second">
+
+      <div class="task-top">
+        <i class="fa-brands fa-facebook"></i>
+        <span>+40 Coins</span>
+      </div>
+
+      <h3>Like & Comment</h3>
+      <p>Facebook Task</p>
+
+      <button onclick="startTask(2)">Start Task</button>
+
+    </div>
+
+  </div>
+
+
+  <!-- VIP EVENT -->
+  <div class="vip-banner">
+
+    <div>
+      <h2>Join Whatsapp Channel</h2>
+      <p>Join Channel For More Updates</p>
+    </div>
+
+    <button onclick="joinChannel()">Join</button>
+
+  </div>
+
+
+</div>
+
+
+
+<!-- BOTTOM NAV -->
+
+<div class="bottom-nav">
+
+<a href="index.html" class="active-nav">
+
+<i class="fa-solid fa-house"></i>
+
+<span>Home</span>
+
+</a>
+
+
+<a href="task.html">
+
+<i class="fa-solid fa-list-check"></i>
+
+<span>Task</span>
+
+</a>
+
+
+<a href="store.html">
+
+<i class="fa-solid fa-crown"></i>
+
+<span>Store</span>
+
+</a>
+
+
+<a href="team.html">
+
+<i class="fa-solid fa-users"></i>
+
+<span>Team</span>
+
+</a>
+
+
+<a href="profile.html">
+
+<i class="fa-solid fa-user"></i>
+
+<span>Profile</span>
+
+</a>
+
+</div>
+
+
+
+
+<script>
+
+const menuBtn = document.getElementById('menuBtn');
+const sidebar = document.getElementById('sidebar');
+const closeSidebar = document.getElementById('closeSidebar');
+
+menuBtn.onclick = () => {
+  sidebar.classList.add('show-sidebar');
+}
+
+closeSidebar.onclick = () => {
+  sidebar.classList.remove('show-sidebar');
+}
+
+</script>
+
+<script>
+
+function claimDaily(){
+
+alert("Daily Coins Claimed!");
+
+}
+
+</script>
+
+<script>
+
+function openSidebar(){
+
+document.getElementById("sidebar")
+.classList.add("active");
+
+}
+
+function closeSidebar(){
+
+document.getElementById("sidebar")
+.classList.remove("active");
+
+}
+
+let walletBalance =
+parseFloat(localStorage.getItem("walletBalance"))
+|| 0;
+
+document.getElementById("dollarBalance")
+.innerText =
+"$" + walletBalance.toFixed(2);
+
+</script>
+
+<script>
+
+/* PROMO CODES */
+
+const promoCodes = {
+
+TASK100:100,
+WELCOME50:50,
+FREE25:25
+
+};
+
+/* REDEEM */
+
+function redeemCode(){
+
+let codeInput =
+
+document.getElementById(
+"promoInput"
+).value
+.trim()
+.toUpperCase();
+
+if(promoCodes[codeInput]){
+
+let reward =
+promoCodes[codeInput];
+
+let currentCoins =
+
+parseInt(
+localStorage.getItem("coins")
+) || 0;
+
+currentCoins += reward;
+
+localStorage.setItem(
+"coins",
+currentCoins
+);
+
+/* UPDATE DASHBOARD */
+
+document.getElementById(
+"coinsBalance"
+).innerHTML =
+currentCoins + " Coins";
+
+alert(
+reward +
+" Coins Added"
+);
+
+/* CLEAR INPUT */
+
+document.getElementById(
+"promoInput"
+).value = "";
+
+}else{
+
+alert(
+"Invalid Promo Code"
+);
+
+}
+
+}
+
+</script>
+
+
+<script>
+
+/* COINS */
+
+let coins =
+parseInt(
+localStorage.getItem("coins")
+) || 0;
+
+/* SHOW COINS */
+
+document.getElementById(
+"coinsBalance"
+).innerHTML=
+coins + " Coins";
+
+/* ADD COINS FUNCTION */
+
+function addCoins(amount){
+
+coins += amount;
+
+localStorage.setItem(
+"coins",
+coins
+);
+
+document.getElementById(
+"coinsBalance"
+).innerHTML=
+coins + " Coins";
+
+}
+
+</script>
+
+<script>
+
+/* DAILY TASKS */
+
+const dailyTasks=[
+
+{
+title:"YouTube Subscribe",
+link:"https://youtube.com"
+},
+
+{
+title:"Facebook Like",
+link:"https://facebook.com"
+},
+
+{
+title:"TikTok Follow",
+link:"https://tiktok.com"
+},
+
+{
+title:"Instagram Like",
+link:"https://instagram.com"
+}
+
+];
+
+/* RANDOM TASKS */
+
+function loadDailyTasks(){
+
+let random1 =
+Math.floor(
+Math.random()*dailyTasks.length
+);
+
+let random2 =
+Math.floor(
+Math.random()*dailyTasks.length
+);
+
+document.getElementById(
+"task1Title"
+).innerHTML=
+dailyTasks[random1].title;
+
+document.getElementById(
+"task2Title"
+).innerHTML=
+dailyTasks[random2].title;
+
+localStorage.setItem(
+"task1Link",
+dailyTasks[random1].link
+);
+
+localStorage.setItem(
+"task2Link",
+dailyTasks[random2].link
+);
+
+}
+
+loadDailyTasks();
+
+/* START TASK */
+
+function startTask(taskNumber){
+
+let taskLink =
+localStorage.getItem(
+"task"+taskNumber+"Link"
+);
+
+window.open(
+taskLink,
+"_blank"
+);
+
+}
+
+</script>
+
+<script>
+
+/* CHANNEL LINK */
+
+let whatsappChannel =
+
+localStorage.getItem(
+"whatsappChannel"
+) ||
+
+"https://whatsapp.com";
+
+function joinChannel(){
+
+window.open(
+whatsappChannel,
+"_blank"
+);
+
+}
+
+</script>
+
+<script>
+
+/* =========================
+DAILY CHECK-IN SYSTEM
+========================= */
+
+const rewards = [25,30,40,60,100,150,250];
+
+let currentDay =
+parseInt(
+localStorage.getItem("currentDay")
+) || 1;
+
+let lastClaimTime =
+parseInt(
+localStorage.getItem("lastClaimTime")
+) || 0;
+
+/* =========================
+UPDATE UI
+========================= */
+
+function updateCheckinUI(){
+
+let now = new Date().getTime();
+
+let diff = now - lastClaimTime;
+
+let hours = diff / (1000*60*60);
+
+/* RESET AFTER 48 HOURS */
+
+if(lastClaimTime !== 0 && hours >= 48){
+
+currentDay = 1;
+
+localStorage.setItem(
+"currentDay",
+1
+);
+
+}
+
+/* REMOVE ALL ACTIVE */
+
+document.querySelectorAll(
+".checkin-day"
+).forEach(box=>{
+
+box.classList.remove(
+"active-checkin"
+);
+
+box.classList.remove(
+"claimed-checkin"
+);
+
+});
+
+/* PREVIOUS CLAIMED */
+
+for(let i=1; i<currentDay; i++){
+
+let oldBox =
+document.getElementById(
+"day"+i
+);
+
+if(oldBox){
+
+oldBox.classList.add(
+"claimed-checkin"
+);
+
+}
+
+}
+
+/* CURRENT ACTIVE */
+
+let activeBox =
+document.getElementById(
+"day"+currentDay
+);
+
+if(activeBox){
+
+activeBox.classList.add(
+"active-checkin"
+);
+
+}
+
+/* TIMER */
+
+updateTimer();
+
+}
+
+/* =========================
+CLAIM BUTTON
+========================= */
+
+function dailyCheckin(){
+
+let now = new Date().getTime();
+
+let diff = now - lastClaimTime;
+
+let hours = diff / (1000*60*60);
+
+/* WAIT 24 HOURS */
+
+if(lastClaimTime !== 0 && hours < 24){
+
+alert(
+"Next Check-In Available After 24 Hours"
+);
+
+return;
+
+}
+
+/* RESET AFTER 48 HOURS */
+
+if(lastClaimTime !== 0 && hours >= 48){
+
+currentDay = 1;
+
+}
+
+/* REWARD */
+
+let reward =
+rewards[currentDay - 1];
+
+/* USER COINS */
+
+let currentCoins =
+
+parseInt(
+localStorage.getItem("coins")
+) || 0;
+
+currentCoins += reward;
+
+/* SAVE */
+
+localStorage.setItem(
+"coins",
+currentCoins
+);
+
+localStorage.setItem(
+"lastClaimTime",
+now
+);
+
+/* UPDATE DASHBOARD */
+
+let balance =
+document.getElementById(
+"coinsBalance"
+);
+
+if(balance){
+
+balance.innerHTML =
+currentCoins + " Coins";
+
+}
+
+/* SURPRISE DAY */
+
+if(currentDay == 7){
+
+openSurpriseBox();
+
+currentDay = 1;
+
+}else{
+
+currentDay++;
+
+}
+
+/* SAVE */
+
+localStorage.setItem(
+"currentDay",
+currentDay
+);
+
+/* UPDATE UI */
+
+updateCheckinUI();
+
+/* SUCCESS */
+
+alert(
+reward +
+" Coins Claimed Successfully"
+);
+
+}
+
+/* =========================
+SURPRISE BOX
+========================= */
+
+function openSurpriseBox(){
+
+document.body.insertAdjacentHTML(
+
+'beforeend',
+
+`
+
+<div class="surprise-overlay"
+id="surpriseOverlay">
+
+<div class="surprise-popup">
+
+<h2>
+🎁 Surprise Reward
+</h2>
+
+<p>
+Open Your Bonus Box
+</p>
+
+<button onclick="claimSurprise()">
+
+Open
+
+</button>
+
+</div>
+
+</div>
+
+`
+
+);
+
+}
+
+/* =========================
+CLAIM SURPRISE
+========================= */
+
+function claimSurprise(){
+
+let bonus =
+
+Math.floor(
+Math.random() * (500 - 200 + 1)
+) + 200;
+
+/* USER COINS */
+
+let currentCoins =
+
+parseInt(
+localStorage.getItem("coins")
+) || 0;
+
+currentCoins += bonus;
+
+localStorage.setItem(
+"coins",
+currentCoins
+);
+
+/* UPDATE DASHBOARD */
+
+let balance =
+document.getElementById(
+"coinsBalance"
+);
+
+if(balance){
+
+balance.innerHTML =
+currentCoins + " Coins";
+
+}
+
+/* REMOVE */
+
+document.getElementById(
+"surpriseOverlay"
+).remove();
+
+alert(
+"You Won " +
+bonus +
+" Bonus Coins"
+);
+
+}
+
+/* =========================
+24H TIMER
+========================= */
+
+function updateTimer(){
+
+let timerText =
+document.getElementById(
+"checkinTimer"
+);
+
+if(!timerText) return;
+
+if(lastClaimTime == 0){
+
+timerText.innerHTML =
+"Ready To Claim";
+
+return;
+
+}
+
+let interval = setInterval(()=>{
+
+let now = new Date().getTime();
+
+let diff =
+(24*60*60*1000)
+-
+(now - lastClaimTime);
+
+if(diff <= 0){
+
+clearInterval(interval);
+
+timerText.innerHTML =
+"Ready To Claim";
+
+return;
+
+}
+
+let hours =
+Math.floor(diff/(1000*60*60));
+
+let minutes =
+Math.floor(
+(diff%(1000*60*60))
+/
+(1000*60)
+);
+
+let seconds =
+Math.floor(
+(diff%(1000*60))
+/
+1000
+);
+
+timerText.innerHTML =
+
+hours + "h "
++
+minutes + "m "
++
+seconds + "s";
+
+},1000);
+
+}
+
+/* LOAD */
+
+updateCheckinUI();
+
+</script>
+
+</body>
+</html>

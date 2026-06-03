@@ -1,0 +1,366 @@
+<!-- PROFILE PAGE -->
+<!-- profile.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Taskify - Profile</title>
+
+<link rel="stylesheet"
+href="profile.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="profile-container">
+
+<!-- TOP -->
+
+<div class="profile-top">
+
+<div class="profile-icon">
+
+<i class="fa-solid fa-user"></i>
+
+</div>
+
+<h1 id="profileUsername">
+Username
+</h1>
+
+<p id="profileEmail">
+user@gmail.com
+</p>
+
+</div>
+
+<!-- PROFILE BOX -->
+
+<div class="profile-box">
+
+<h2>
+Profile Information
+</h2>
+
+<div class="input-box">
+
+<label>
+Username
+</label>
+
+<input
+type="text"
+id="usernameInput"
+disabled>
+
+</div>
+
+<div class="input-box">
+
+<label>
+Email
+</label>
+
+<input
+type="email"
+id="emailInput"
+disabled>
+
+</div>
+
+</div>
+
+<!-- CHANGE PASSWORD -->
+
+<div class="profile-box">
+
+<h2>
+Change Password
+</h2>
+
+<div class="input-box">
+
+<label>
+Current Password
+</label>
+
+<input
+type="password"
+id="currentPassword"
+placeholder="Current Password">
+
+</div>
+
+<div class="input-box">
+
+<label>
+New Password
+</label>
+
+<input
+type="password"
+id="newPassword"
+placeholder="New Password">
+
+</div>
+
+<div class="input-box">
+
+<label>
+Confirm Password
+</label>
+
+<input
+type="password"
+id="confirmPassword"
+placeholder="Confirm Password">
+
+</div>
+
+<button
+class="change-btn"
+onclick="changePassword()">
+
+Change Password
+
+</button>
+
+</div>
+
+<!-- LOGOUT -->
+
+<button
+class="logout-btn"
+onclick="logoutUser()">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</button>
+
+</div>
+
+<!-- BOTTOM NAV -->
+
+<div class="bottom-nav">
+
+<a href="index.html" class="active-nav">
+
+<i class="fa-solid fa-house"></i>
+
+<span>Home</span>
+
+</a>
+
+
+<a href="task.html">
+
+<i class="fa-solid fa-list-check"></i>
+
+<span>Task</span>
+
+</a>
+
+
+<a href="store.html">
+
+<i class="fa-solid fa-crown"></i>
+
+<span>store</span>
+
+</a>
+
+
+<a href="team.html">
+
+<i class="fa-solid fa-users"></i>
+
+<span>Team</span>
+
+</a>
+
+
+<a href="profile.html">
+
+<i class="fa-solid fa-user"></i>
+
+<span>Profile</span>
+
+</a>
+
+</div>
+
+<!-- JS -->
+
+<script>
+
+/* LOAD PROFILE */
+
+function loadProfile(){
+
+let username =
+
+localStorage.getItem(
+"username"
+) || "Taskify User";
+
+let email =
+
+localStorage.getItem(
+"userEmail"
+) || "user@gmail.com";
+
+document.getElementById(
+"profileUsername"
+).innerHTML = username;
+
+document.getElementById(
+"profileEmail"
+).innerHTML = email;
+
+document.getElementById(
+"usernameInput"
+).value = username;
+
+document.getElementById(
+"emailInput"
+).value = email;
+
+}
+
+loadProfile();
+
+
+
+/* CHANGE PASSWORD */
+
+function changePassword(){
+
+let currentPassword =
+
+document.getElementById(
+"currentPassword"
+).value;
+
+let newPassword =
+
+document.getElementById(
+"newPassword"
+).value;
+
+let confirmPassword =
+
+document.getElementById(
+"confirmPassword"
+).value;
+
+/* OLD PASSWORD */
+
+let savedPassword =
+
+localStorage.getItem(
+"userPassword"
+) || "123456";
+
+/* CHECK */
+
+if(currentPassword != savedPassword){
+
+alert(
+"Wrong Current Password"
+);
+
+return;
+
+}
+
+/* MATCH */
+
+if(newPassword != confirmPassword){
+
+alert(
+"Passwords Do Not Match"
+);
+
+return;
+
+}
+
+/* LENGTH */
+
+if(newPassword.length < 6){
+
+alert(
+"Password Must Be 6 Characters"
+);
+
+return;
+
+}
+
+/* SAVE */
+
+localStorage.setItem(
+"userPassword",
+newPassword
+);
+
+alert(
+"Password Changed Successfully"
+);
+
+/* CLEAR */
+
+document.getElementById(
+"currentPassword"
+).value = "";
+
+document.getElementById(
+"newPassword"
+).value = "";
+
+document.getElementById(
+"confirmPassword"
+).value = "";
+
+}
+
+
+
+/* LOGOUT */
+
+function logoutUser(){
+
+localStorage.setItem(
+"isLoggedIn",
+"false"
+);
+
+alert(
+"Logout Successful"
+);
+
+window.location.href =
+"login.html";
+
+}
+
+</script>
+
+</body>
+</html>

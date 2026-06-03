@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Contact Admin</title>
+
+<link rel="stylesheet"
+href="contact.css">
+
+</head>
+
+<body>
+
+<div class="contact-box">
+
+<h2>
+Contact Admin
+</h2>
+
+<textarea
+id="contactMessage"
+placeholder="Write Message...">
+</textarea>
+
+<button
+onclick="sendMessage()">
+Send Message
+</button>
+
+</div>
+
+<!-- BOTTOM NAV -->
+
+<div class="bottom-nav">
+
+<a href="index.html" class="active-nav">
+
+<i class="fa-solid fa-house"></i>
+
+<span>Home</span>
+
+</a>
+
+
+<a href="task.html">
+
+<i class="fa-solid fa-list-check"></i>
+
+<span>Task</span>
+
+</a>
+
+
+<a href="store.html">
+
+<i class="fa-solid fa-crown"></i>
+
+<span>Store</span>
+
+</a>
+
+
+<a href="team.html">
+
+<i class="fa-solid fa-users"></i>
+
+<span>Team</span>
+
+</a>
+
+
+<a href="profile.html">
+
+<i class="fa-solid fa-user"></i>
+
+<span>Profile</span>
+
+</a>
+
+</div>
+
+<script>
+
+/* SEND MESSAGE */
+
+function sendMessage(){
+
+let userMessage =
+
+document.getElementById(
+"contactMessage"
+).value;
+
+/* EMPTY */
+
+if(userMessage==""){
+
+alert(
+"Enter Message"
+);
+
+return;
+
+}
+
+/* GET OLD MSGS */
+
+let messages =
+
+JSON.parse(
+localStorage.getItem(
+"adminMessages"
+)
+) || [];
+
+/* SAVE */
+
+messages.push({
+
+message:userMessage,
+
+date:new Date()
+
+});
+
+localStorage.setItem(
+
+"adminMessages",
+
+JSON.stringify(messages)
+
+);
+
+/* SUCCESS */
+
+alert(
+"Message Sent To Admin"
+);
+
+/* CLEAR */
+
+document.getElementById(
+"contactMessage"
+).value="";
+
+}
+
+</script>
+
+</body>
+</html>

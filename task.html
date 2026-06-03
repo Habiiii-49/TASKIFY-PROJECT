@@ -1,0 +1,1710 @@
+<!-- task.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taskify - Tasks</title>
+
+<link rel="stylesheet" href="task.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<div class="container">
+
+    <!-- TOP TITLE -->
+    <div class="top-header">
+        <h1>Tasks</h1>
+        <p>Complete tasks & earn coins daily</p>
+    </div>
+
+
+   <!-- CATEGORY BUTTONS -->
+
+<div class="category-scroll">
+
+    <button class="category-btn active-btn"
+    onclick="showTasks('facebook')">
+
+        <i class="fa-brands fa-facebook-f"></i>
+        Facebook
+
+    </button>
+
+
+    <button class="category-btn"
+    onclick="showTasks('youtube')">
+
+        <i class="fa-brands fa-youtube"></i>
+        YouTube
+
+    </button>
+
+
+    <button class="category-btn"
+    onclick="showTasks('tiktok')">
+
+        <i class="fa-brands fa-tiktok"></i>
+        TikTok
+
+    </button>
+
+
+    <button class="category-btn"
+    onclick="showTasks('instagram')">
+
+        <i class="fa-brands fa-instagram"></i>
+        Instagram
+
+    </button>
+
+
+    <button class="category-btn"
+    onclick="showTasks('ads')">
+
+        <i class="fa-solid fa-rectangle-ad"></i>
+        Ads
+
+    </button>
+
+</div>
+
+<!-- FACEBOOK TASKS -->
+
+<div class="task-section" id="facebook">
+
+<div class="section-title">
+
+<i class="fa-brands fa-facebook-f"></i>
+
+<h2>Facebook Tasks</h2>
+
+</div>
+
+
+<div class="task-card">
+
+<div class="task-info">
+
+<h3>Facebook Video Watch</h3>
+
+<p>Reward: +30 Coins</p>
+
+</div>
+
+<button onclick="startVideoTask(
+'https://facebook.com',
+30,
+30
+)">
+Start
+</button>
+
+</div>
+
+
+
+<div class="task-card">
+
+<div class="task-info">
+
+<h3>Facebook Page Like</h3>
+
+<p>Reward: +40 Coins</p>
+
+</div>
+
+<button onclick="startTask(2)">Start</button>
+
+</div>
+<div class="proof-box">
+
+<input
+type="file"
+id="proofUpload2"
+accept="image/*">
+
+<button
+class="proof-btn"
+onclick="submitProof(
+2,
+40
+)">
+
+Submit Proof
+
+</button>
+
+</div>
+
+
+
+<div class="task-card">
+
+<div class="task-info">
+
+<h3>Facebook Video Comment</h3>
+
+<p>Reward: +25 Coins</p>
+
+</div>
+
+<button onclick="startTask(3)">Start</button>
+
+</div>
+
+<div class="proof-box">
+
+<input
+type="file"
+id="proofUpload3"
+accept="image/*">
+
+<button
+class="proof-btn"
+onclick="submitProof(
+3,
+25
+)">
+
+Submit Proof
+
+</button>
+
+</div>
+
+
+
+<div class="task-card">
+
+<div class="task-info">
+
+<h3>Facebook Group Follow</h3>
+
+<p>Reward: +50 Coins</p>
+
+</div>
+
+<button onclick="startTask(4)">Start</button>
+
+</div>
+
+<div class="proof-box">
+
+<input
+type="file"
+id="proofUpload4"
+accept="image/*">
+
+<button
+class="proof-btn"
+onclick="submitProof(
+4,
+50
+)">
+
+Submit Proof
+
+</button>
+
+</div>
+
+</div>
+
+<!-- YOUTUBE TASKS -->
+
+<div class="task-section"
+id="youtube"
+style="display:none;">
+
+<div class="section-title">
+
+<i class="fa-brands fa-youtube"></i>
+
+<h2>YouTube Tasks</h2>
+
+</div>
+
+
+<div class="task-card">
+
+<div class="task-info">
+
+<h3>YouTube Video Watch</h3>
+
+<p>Reward: +60 Coins</p>
+
+</div>
+
+<button onclick="startVideoTask(
+'https://youtube.com',
+60,
+30
+)">
+Start
+</button>
+
+</div>
+
+
+
+<div class="task-card">
+
+<div class="task-info">
+
+<h3>YouTube Subscribe</h3>
+
+<p>Reward: +70 Coins</p>
+
+</div>
+
+<button onclick="startTask(6)">Start</button>
+
+</div>
+
+<div class="proof-box">
+
+<input
+type="file"
+id="proofUpload6"
+accept="image/*">
+
+<button
+class="proof-btn"
+onclick="submitProof(
+6,
+70
+)">
+
+Submit Proof
+
+</button>
+
+</div>
+
+
+
+<div class="task-card">
+
+<div class="task-info">
+
+<h3>YouTube Like Video</h3>
+
+<p>Reward: +35 Coins</p>
+
+</div>
+
+<button onclick="startTask(7)">Start</button>
+
+</div>
+
+<div class="proof-box">
+
+<input
+type="file"
+id="proofUpload7"
+accept="image/*">
+
+<button
+class="proof-btn"
+onclick="submitProof(
+7,
+35
+)">
+
+Submit Proof
+
+</button>
+
+</div>
+
+
+
+<div class="task-card">
+
+<div class="task-info">
+
+<h3>YouTube Comment</h3>
+
+<p>Reward: +35 Coins</p>
+
+</div>
+
+<button onclick="startTask(8)">Start</button>
+
+</div>
+
+<div class="proof-box">
+
+<input
+type="file"
+id="proofUpload8"
+accept="image/*">
+
+<button
+class="proof-btn"
+onclick="submitProof(
+8,
+35
+)">
+
+Submit Proof
+
+</button>
+
+</div>
+
+</div>
+
+<!-- TIKTOK TASKS -->
+
+<div class="task-section"
+id="tiktok"
+style="display:none;">
+
+<div class="section-title">
+
+<i class="fa-brands fa-tiktok"></i>
+
+<h2>TikTok Tasks</h2>
+
+</div>
+
+
+<div class="task-card">
+
+<div class="task-info">
+
+<h3>TikTok Video Watch</h3>
+
+<p>Reward: +30 Coins</p>
+
+</div>
+
+<button onclick="startVideoTask(
+'https://tiktok.com',
+30,
+30
+)">
+Start
+</button>
+
+</div>
+
+
+
+<div class="task-card">
+
+<div class="task-info">
+
+<h3>TikTok Like Video</h3>
+
+<p>Reward: +35 Coins</p>
+
+</div>
+
+<button onclick="startTask(10)">Start</button>
+
+</div>
+
+<div class="proof-box">
+
+<input
+type="file"
+id="proofUpload10"
+accept="image/*">
+
+<button
+class="proof-btn"
+onclick="submitProof(
+10,
+35
+)">
+
+Submit Proof
+
+</button>
+
+</div>
+
+
+
+<div class="task-card">
+
+<div class="task-info">
+
+<h3>TikTok Follow User</h3>
+
+<p>Reward: +60 Coins</p>
+
+</div>
+
+<button onclick="startTask(11)">Start</button>
+
+</div>
+
+<div class="proof-box">
+
+<input
+type="file"
+id="proofUpload11"
+accept="image/*">
+
+<button
+class="proof-btn"
+onclick="submitProof(
+11,
+60
+)">
+
+Submit Proof
+
+</button>
+
+</div>
+
+
+
+<div class="task-card">
+
+<div class="task-info">
+
+<h3>TikTok Comment</h3>
+
+<p>Reward: +35 Coins</p>
+
+</div>
+
+<button onclick="startTask(12)">Start</button>
+
+</div>
+
+<div class="proof-box">
+
+<input
+type="file"
+id="proofUpload12"
+accept="image/*">
+
+<button
+class="proof-btn"
+onclick="submitProof(
+12,
+35
+)">
+
+Submit Proof
+
+</button>
+
+</div>
+
+</div>
+
+<!-- INSTAGRAM TASKS -->
+
+<div class="task-section"
+id="instagram"
+style="display:none;">
+
+<div class="section-title">
+
+<i class="fa-brands fa-instagram"></i>
+
+<h2>Instagram Tasks</h2>
+
+</div>
+
+
+<div class="task-card">
+
+<div class="task-info">
+
+<h3>Instagram Follow</h3>
+
+<p>Reward: +60 Coins</p>
+
+</div>
+
+<button onclick="startTask(14)">Start</button>
+
+</div>
+
+<div class="proof-box">
+
+<input
+type="file"
+id="proofUpload14"
+accept="image/*">
+
+<button
+class="proof-btn"
+onclick="submitProof(
+14,
+60
+)">
+
+Submit Proof
+
+</button>
+
+</div>
+
+
+
+<div class="task-card">
+
+<div class="task-info">
+
+<h3>Instagram Reel Watch</h3>
+
+<p>Reward: +40 Coins</p>
+
+</div>
+
+<button onclick="startVideoTask(
+'https://instagram.com',
+40,
+30
+)">
+Start
+</button>
+
+</div>
+
+
+
+<div class="task-card">
+
+<div class="task-info">
+
+<h3>Instagram Like Post</h3>
+
+<p>Reward: +45 Coins</p>
+
+</div>
+
+<button onclick="startTask(15)">Start</button>
+
+</div>
+
+<div class="proof-box">
+
+<input
+type="file"
+id="proofUpload15"
+accept="image/*">
+
+<button
+class="proof-btn"
+onclick="submitProof(
+15,
+45
+)">
+
+Submit Proof
+
+</button>
+
+</div>
+
+
+
+<div class="task-card">
+
+<div class="task-info">
+
+<h3>Instagram Comment</h3>
+
+<p>Reward: +35 Coins</p>
+
+</div>
+
+<button onclick="startTask(16)">Start</button>
+
+</div>
+
+<div class="proof-box">
+
+<input
+type="file"
+id="proofUpload16"
+accept="image/*">
+
+<button
+class="proof-btn"
+onclick="submitProof(
+16,
+35
+)">
+
+Submit Proof
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ADS TASKS -->
+
+<div class="ads-section">
+
+    <div class="ads-top">
+        <h2>Ads Tasks</h2>
+        <p>Ads Left Today : <span>30 / 30</span></p>
+    </div>
+
+    <!-- AD CARD -->
+    <div class="ad-card">
+
+        <div class="ad-left">
+            <div class="ad-icon">⚡</div>
+
+            <div class="ad-info">
+                <h3>Visit Sponsor Ads</h3>
+                <p>+40 Coins</p>
+            </div>
+        </div>
+
+        <button class="watch-btn"
+        onclick="openAd('https://example.com')">
+        Watch
+        </button>
+
+    </div>
+
+    <!-- AD CARD -->
+    <div class="ad-card">
+
+        <div class="ad-left">
+            <div class="ad-icon">⚡</div>
+
+            <div class="ad-info">
+                <h3>Visit Sponsor Ads</h3>
+                <p>+40 Coins</p>
+            </div>
+        </div>
+
+        <button class="watch-btn"
+        onclick="openAd('https://example.com')">
+        Watch
+        </button>
+
+    </div>
+
+    <!-- LOCK PREMIUM -->
+    <div class="premium-lock">
+
+        🔒 Buy Premium To Unlock 50+ Ads
+
+    </div>
+
+</div>
+
+
+
+
+
+<!-- TIMER POPUP -->
+
+<div class="timer-popup" id="timerPopup">
+
+    <div class="timer-box">
+
+        <h2>Watching Ads...</h2>
+
+        <div class="timer-circle">
+            <span id="timer">30</span>
+        </div>
+
+        <p>Please watch full ads</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+<!-- CAPTCHA POPUP -->
+
+<div class="captcha-popup" id="captchaPopup">
+
+    <div class="captcha-box">
+
+        <h2>Verify</h2>
+
+        <p id="captchaQuestion"></p>
+
+        <input type="number"
+        id="captchaInput"
+        placeholder="Enter Answer">
+
+        <button onclick="checkCaptcha()">
+        Claim Coins
+        </button>
+
+    </div>
+
+</div>
+
+    </div>
+
+</div>
+
+
+<!-- BOTTOM NAV -->
+
+<div class="bottom-nav">
+
+<a href="index.html" class="active-nav">
+
+<i class="fa-solid fa-house"></i>
+
+<span>Home</span>
+
+</a>
+
+
+<a href="task.html">
+
+<i class="fa-solid fa-list-check"></i>
+
+<span>Task</span>
+
+</a>
+
+
+<a href="store.html">
+
+<i class="fa-solid fa-crown"></i>
+
+<span>store</span>
+
+</a>
+
+
+<a href="team.html">
+
+<i class="fa-solid fa-users"></i>
+
+<span>Team</span>
+
+</a>
+
+
+<a href="profile.html">
+
+<i class="fa-solid fa-user"></i>
+
+<span>Profile</span>
+
+</a>
+
+</div>
+
+
+
+
+<script>
+
+let timer = 30;
+let interval;
+
+let answer = 0;
+
+function openAd(link){
+
+    window.open(link,'_blank');
+
+    document.getElementById('timerPopup').style.display='flex';
+
+    timer = 30;
+
+    document.getElementById('timer').innerText = timer;
+
+    interval = setInterval(()=>{
+
+        timer--;
+
+        document.getElementById('timer').innerText = timer;
+
+        if(timer <= 0){
+
+            clearInterval(interval);
+
+            document.getElementById('timerPopup').style.display='none';
+
+            openCaptcha();
+
+        }
+
+    },1000);
+
+}
+
+
+
+function openCaptcha(){
+
+    document.getElementById('captchaPopup').style.display='flex';
+
+    let num1 = Math.floor(Math.random()*10);
+
+    let num2 = Math.floor(Math.random()*10);
+
+    answer = num1 + num2;
+
+    document.getElementById('captchaQuestion')
+    .innerText = `${num1} + ${num2} = ?`;
+
+}
+
+
+
+function checkCaptcha(){
+
+    let userAnswer =
+    document.getElementById('captchaInput').value;
+
+    if(userAnswer == answer){
+
+        alert('Coins Claimed Successfully');
+
+        document.getElementById('captchaPopup')
+        .style.display='none';
+
+    }
+
+    else{
+
+        alert('Wrong Answer');
+
+    }
+
+}
+
+</script>
+
+<script>
+
+function showTasks(type){
+
+let sections =
+document.querySelectorAll('.task-section');
+
+sections.forEach(section=>{
+
+section.style.display = 'none';
+
+});
+
+document.getElementById(type).style.display = 'block';
+
+}
+
+// NEW JS
+
+let vipLevel=
+localStorage.getItem('vipLevel') || 0;
+
+function getReward(base){
+
+if(vipLevel==1){
+return base+15;
+}
+
+if(vipLevel==2){
+return base+35;
+}
+
+if(vipLevel==3){
+return base+75;
+}
+
+return base;
+
+}
+
+let reward=getReward(25);
+
+document.getElementById
+('taskReward').innerHTML=
+reward+" Coins";
+
+</script>
+
+<script>
+
+function addTaskCoins(amount){
+
+let currentCoins =
+parseInt(
+localStorage.getItem("coins")
+) || 0;
+
+currentCoins += amount;
+
+localStorage.setItem(
+"coins",
+currentCoins
+);
+
+alert(
+amount +
+" Coins Added"
+);
+
+}
+
+</script>
+
+<script>
+
+/* DAILY TASKS */
+
+const dailyTasks=[
+
+{
+title:"YouTube Subscribe",
+link:"https://youtube.com"
+},
+
+{
+title:"Facebook Like",
+link:"https://facebook.com"
+},
+
+{
+title:"TikTok Follow",
+link:"https://tiktok.com"
+},
+
+{
+title:"Instagram Like",
+link:"https://instagram.com"
+}
+
+];
+
+/* RANDOM TASKS */
+
+function loadDailyTasks(){
+
+let random1 =
+Math.floor(
+Math.random()*dailyTasks.length
+);
+
+let random2 =
+Math.floor(
+Math.random()*dailyTasks.length
+);
+
+document.getElementById(
+"task1Title"
+).innerHTML=
+dailyTasks[random1].title;
+
+document.getElementById(
+"task2Title"
+).innerHTML=
+dailyTasks[random2].title;
+
+localStorage.setItem(
+"task1Link",
+dailyTasks[random1].link
+);
+
+localStorage.setItem(
+"task2Link",
+dailyTasks[random2].link
+);
+
+}
+
+loadDailyTasks();
+
+/* START TASK */
+
+// function startTask(taskNumber){
+
+// let taskLink =
+// localStorage.getItem(
+// "task"+taskNumber+"Link"
+// );
+
+// window.open(
+// taskLink,
+// "_blank"
+// );
+
+// }
+
+</script>
+
+<script>
+
+/* SUBMIT PROOF */
+
+function submitProof(
+taskId,
+reward
+){
+
+let file =
+
+document.getElementById(
+"proofUpload"+taskId
+).files[0];
+
+/* CHECK FILE */
+
+if(!file){
+
+alert(
+"Upload Screenshot First"
+);
+
+return;
+
+}
+
+/* GET PROOFS */
+
+let proofs =
+
+JSON.parse(
+localStorage.getItem(
+"taskProofs"
+)
+) || [];
+
+/* ADD NEW PROOF */
+
+proofs.push({
+
+taskId:taskId,
+
+reward:reward,
+
+status:"pending",
+
+date:new Date()
+
+});
+
+/* SAVE */
+
+localStorage.setItem(
+
+"taskProofs",
+
+JSON.stringify(proofs)
+
+);
+
+/* SUCCESS */
+
+alert(
+"Proof Submitted Successfully"
+);
+
+}
+
+</script>
+
+<script>
+
+/* GET PROOFS */
+
+let proofs =
+
+JSON.parse(
+localStorage.getItem(
+"taskProofs"
+)
+) || [];
+
+/* CONTAINER */
+
+let container =
+
+document.getElementById(
+"proofRequests"
+);
+
+/* SHOW REQUESTS */
+
+proofs.forEach((item,index)=>{
+
+container.innerHTML += `
+
+<div class="proof-card">
+
+<h3>
+Task ID :
+${item.taskId}
+</h3>
+
+<p>
+Reward :
+${item.reward} Coins
+</p>
+
+<p>
+Status :
+${item.status}
+</p>
+
+<button
+class="approve-btn"
+onclick="approveProof(${index})">
+
+Approve
+
+</button>
+
+</div>
+
+`;
+
+});
+
+
+
+/* APPROVE */
+
+function approveProof(index){
+
+let proofs =
+
+JSON.parse(
+localStorage.getItem(
+"taskProofs"
+)
+) || [];
+
+/* USER COINS */
+
+let coins =
+
+parseInt(
+localStorage.getItem(
+"coins"
+)
+) || 0;
+
+/* ADD REWARD */
+
+coins += proofs[index].reward;
+
+/* SAVE */
+
+localStorage.setItem(
+"coins",
+coins
+);
+
+/* REMOVE */
+
+proofs.splice(index,1);
+
+/* SAVE */
+
+localStorage.setItem(
+
+"taskProofs",
+
+JSON.stringify(proofs)
+
+);
+
+/* SUCCESS */
+
+alert(
+"Task Approved"
+);
+
+/* REFRESH */
+
+location.reload();
+
+}
+
+</script>
+
+<script>
+
+/* =========================
+   REFERRAL COMMISSION SYSTEM
+========================= */
+
+function giveReferralCommission(coinsEarned){
+
+/* LEVEL 1 */
+
+let level1Reward =
+Math.floor(coinsEarned * 0.10);
+
+/* LEVEL 2 */
+
+let level2Reward =
+Math.floor(coinsEarned * 0.05);
+
+/* LEVEL 3 */
+
+let level3Reward =
+Math.floor(coinsEarned * 0.03);
+
+/* GET ALL REFERRAL COINS */
+
+let referralCoins =
+
+parseInt(
+localStorage.getItem(
+"referralCoins"
+)
+) || 0;
+
+/* TOTAL ADD */
+
+let totalReward =
+
+level1Reward +
+level2Reward +
+level3Reward;
+
+/* SAVE */
+
+referralCoins += totalReward;
+
+localStorage.setItem(
+"referralCoins",
+referralCoins
+);
+
+/* ADD TO MAIN COINS */
+
+let currentCoins =
+
+parseInt(
+localStorage.getItem(
+"coins"
+)
+) || 0;
+
+currentCoins += totalReward;
+
+localStorage.setItem(
+"coins",
+currentCoins
+);
+
+console.log(
+"Referral Reward Added : " +
+totalReward
+);
+
+}
+
+</script>
+
+<script>
+
+/* ACTIVE TASK */
+
+let activeTask = 0;
+
+/* TASK LINKS */
+
+const taskLinks = {
+
+1:"https://facebook.com",
+2:"https://youtube.com",
+3:"https://tiktok.com",
+4:"https://instagram.com"
+
+};
+
+/* TASK REWARDS */
+
+const taskRewards = {
+
+1:30,
+2:40,
+3:60,
+4:45
+
+};
+
+/* START TASK */
+
+function startTask(taskNumber){
+
+activeTask = taskNumber;
+
+/* OPEN LINK */
+
+window.open(
+taskLinks[taskNumber],
+"_blank"
+);
+
+/* REMOVE OLD BUTTON */
+
+let oldButton =
+
+document.getElementById(
+"completeTaskBtn"
+);
+
+if(oldButton){
+
+oldButton.remove();
+
+}
+
+/* CREATE BUTTON */
+
+let completeBtn =
+
+document.createElement("button");
+
+completeBtn.id =
+"completeTaskBtn";
+
+completeBtn.disabled = true;
+
+// completeBtn.innerHTML =
+// "Watch 30 Sec...";
+
+document.body.appendChild(
+completeBtn
+);
+
+/* 30 SEC TIMER */
+
+// let seconds = 30;
+
+let timer = setInterval(()=>{
+
+seconds--;
+
+completeBtn.innerHTML =
+"Watch " +
+seconds +
+" Sec...";
+
+/* COMPLETE */
+
+if(seconds <= 0){
+
+clearInterval(timer);
+
+completeBtn.disabled = false;
+
+// completeBtn.innerHTML =
+// "Task Complete";
+
+// completeBtn.style.background =
+// "linear-gradient(45deg,orange,yellow)";
+
+// completeBtn.style.color =
+// "#111";
+
+// completeBtn.onclick =
+// completeTask;
+
+}
+
+},1000);
+
+}
+
+
+
+/* COMPLETE TASK */
+
+function completeTask(){
+
+let reward =
+taskRewards[activeTask];
+
+/* VIP BONUS */
+
+let vipLevel =
+
+parseInt(
+localStorage.getItem(
+"vipLevel"
+)
+) || 0;
+
+if(vipLevel == 1){
+
+reward += 15;
+
+}
+
+else if(vipLevel == 2){
+
+reward += 35;
+
+}
+
+else if(vipLevel == 3){
+
+reward += 75;
+
+}
+
+/* CURRENT COINS */
+
+let currentCoins =
+
+parseInt(
+localStorage.getItem(
+"coins"
+)
+) || 0;
+
+/* ADD COINS */
+
+currentCoins += reward;
+
+/* SAVE */
+
+localStorage.setItem(
+"coins",
+currentCoins
+);
+
+/* REFERRAL */
+
+giveReferralCommission(
+reward
+);
+
+/* UPDATE DASHBOARD */
+
+let balance =
+
+document.getElementById(
+"coinsBalance"
+);
+
+if(balance){
+
+balance.innerHTML =
+currentCoins + " Coins";
+
+}
+
+/* SUCCESS */
+
+alert(
+reward +
+" Coins Added Successfully"
+);
+
+/* REMOVE BUTTON */
+
+document.getElementById(
+"completeTaskBtn"
+).remove();
+
+}
+
+</script>
+
+<script>
+
+/* VIDEO TASK SYSTEM */
+
+function startVideoTask(
+link,
+reward,
+seconds
+){
+
+window.open(link,"_blank");
+
+/* TIMER POPUP */
+
+let popup = document.createElement("div");
+
+popup.innerHTML = `
+
+<div id="videoTaskPopup"
+style="
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.75);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:99999;
+">
+
+<div style="
+width:90%;
+max-width:340px;
+padding:30px;
+border-radius:25px;
+background:#111827;
+text-align:center;
+border:1px solid rgba(255,255,255,.08);
+">
+
+<h2 style="
+color:#fff;
+margin-bottom:15px;
+">
+Watching Task...
+</h2>
+
+<div id="watchTimer"
+style="
+font-size:55px;
+font-weight:700;
+color:#00ffe1;
+margin:25px 0;
+">
+${seconds}
+</div>
+
+<p style="
+color:#aaa;
+margin-bottom:20px;
+">
+Please watch minimum
+${seconds} seconds
+</p>
+
+<button
+id="completeBtn"
+style="
+display:none;
+width:100%;
+padding:15px;
+border:none;
+border-radius:18px;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+color:#111;
+background:linear-gradient(
+45deg,
+#00ffe1,
+#00a2ff
+);
+box-shadow:
+0 0 20px #00ffe1;
+"
+onclick="completeVideoTask(${reward})">
+
+Task Complete
+
+</button>
+
+</div>
+</div>
+
+`;
+
+document.body.appendChild(popup);
+
+/* COUNTDOWN */
+
+let timeLeft = seconds;
+
+let timer = setInterval(()=>{
+
+timeLeft--;
+
+document.getElementById(
+"watchTimer"
+).innerHTML = timeLeft;
+
+if(timeLeft <= 0){
+
+clearInterval(timer);
+
+/* SHOW BUTTON */
+
+document.getElementById(
+"completeBtn"
+).style.display = "block";
+
+}
+
+},1000);
+
+}
+
+
+
+/* COMPLETE VIDEO TASK */
+
+function completeVideoTask(reward){
+
+let coins =
+
+parseInt(
+localStorage.getItem("coins")
+) || 0;
+
+coins += reward;
+
+localStorage.setItem(
+"coins",
+coins
+);
+
+/* UPDATE DASHBOARD */
+
+let balance =
+document.getElementById(
+"coinsBalance"
+);
+
+if(balance){
+
+balance.innerHTML =
+coins + " Coins";
+
+}
+
+/* REFERRAL BONUS */
+
+giveReferralCommission(
+reward
+);
+
+/* REMOVE POPUP */
+
+document.getElementById(
+"videoTaskPopup"
+).remove();
+
+alert(
+reward +
+" Coins Added Successfully"
+);
+
+}
+
+</script>
+
+</body>
+</html>
